@@ -3,700 +3,489 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mentoria PRISMA — Estratégia, inteligência e plano de ação personalizado para sua aprovação no ENEM e vestibulares.">
-  <title>Mentoria PRISMA — Transforme estudo em aprovação</title>
+  <title>Mentoria PRISMA 2027 | Você estuda. Nós cuidamos da estratégia.</title>
+  <meta name="description" content="Mentoria PRISMA 2027: planejamento individualizado, acompanhamento próximo e decisões orientadas por resultados para o ENEM e vestibulares. Turma a partir de 04/01/2027.">
+  <meta property="og:title" content="Mentoria PRISMA 2027">
+  <meta property="og:description" content="Você estuda. Nós cuidamos da estratégia. Planejamento, acompanhamento e análise de desempenho para o ENEM 2027.">
+  <meta property="og:image" content="img/mario-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0E1530">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" type="image/png" href="https://i.ibb.co/1fYRjsYY/APENAS-IMAGEM-LOGO-PRISMA-MENTORIA-LOGO-VERS-O-AZUL-VERMELHA-E-BRANCO-1.png">
 </head>
 <body>
 
-  <!-- Scroll Progress -->
-  <div class="scroll-progress"></div>
-
   <!-- ====== NAVBAR ====== -->
-  <nav class="navbar" id="navbar">
-    <div class="navbar-inner">
-      <a href="#hero" class="navbar-logo">
-        <img src="https://i.ibb.co/1fYRjsYY/APENAS-IMAGEM-LOGO-PRISMA-MENTORIA-LOGO-VERS-O-AZUL-VERMELHA-E-BRANCO-1.png" alt="PRISMA">
-        <span>PRISMA</span>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#topo" class="nav-logo" aria-label="Mentoria PRISMA">
+        <img src="img/logo-prisma.png" alt="Prisma Mentoria" width="146" height="46">
       </a>
-
-      <div class="navbar-links" id="navLinks">
-        <a href="#hero">Início</a>
-        <a href="#about">Sobre</a>
-        <a href="#method">Método</a>
-        <a href="#plans">Planos</a>
-        <a href="#mentors">Mentores</a>
-        <a href="#plans" class="navbar-cta-btn">Quero minha vaga</a>
-      </div>
-
-      <button class="navbar-toggle" id="navToggle" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
+      <nav class="nav-links" id="navLinks" aria-label="Seções">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#plataforma">Plataforma</a>
+        <a href="#mentores">Mentores</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#planos">Planos</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a href="#planos" class="btn btn-primary btn-sm nav-cta">Quero minha vaga</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- ====== HERO ====== -->
-  <section class="hero" id="hero">
-    <div class="hero-bg-grid"></div>
-    <div class="hero-glow glow-blue"></div>
-    <div class="hero-glow glow-red"></div>
-    <div class="hero-glow glow-center"></div>
-    <div class="hero-shapes"></div>
-    <canvas id="particles-canvas"></canvas>
+  <main id="topo">
 
-    <div class="container hero-content">
-      <div class="hero-text">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          Inscrições abertas para 2026
-        </div>
-
-        <h1 class="hero-title">
-          Transforme estudo em <br>
-          <span class="gradient-text">estratégia de aprovação.</span>
-        </h1>
-
-        <p class="hero-description">
-          A Mentoria PRISMA integra planejamento estratégico, mentalidade de alto desempenho e acompanhamento direcionado para você alcançar sua aprovação no ENEM e vestibulares.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#plans" class="btn-primary">
-            Conhecer os planos
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-          <a href="#method" class="btn-secondary">
-            Ver o método
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </a>
-        </div>
-
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <div class="hero-stat-number" data-count="5" data-suffix="+">0</div>
-            <div class="hero-stat-label">Pilares integrados</div>
+    <!-- ====== HERO ====== -->
+    <section class="hero dark">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="pill"><span class="dot"></span>Vagas abertas · Turma a partir de 04/01/2027</span>
+          <h1>Você estuda.<br><span class="coral">Nós cuidamos da estratégia.</span></h1>
+          <p class="lead">Sua preparação para o ENEM 2027 com planejamento individualizado, acompanhamento próximo e decisões orientadas por resultados.</p>
+          <div class="hero-ctas">
+            <a href="#planos" class="btn btn-primary">Ver planos e valores</a>
+            <a href="#" class="btn btn-ghost" data-cta="individual" data-plan="Conversa inicial">Falar com um mentor</a>
           </div>
-          <div class="hero-stat">
-            <div class="hero-stat-number" data-count="3">0</div>
-            <div class="hero-stat-label">Modalidades</div>
-          </div>
-          <div class="hero-stat">
-            <div class="hero-stat-number" data-count="100" data-suffix="%">0</div>
-            <div class="hero-stat-label">Personalizado</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-logo-wrapper">
-          <img src="https://i.ibb.co/1fYRjsYY/APENAS-IMAGEM-LOGO-PRISMA-MENTORIA-LOGO-VERS-O-AZUL-VERMELHA-E-BRANCO-1.png" alt="Logo Mentoria PRISMA">
-          <div class="hero-logo-ring"></div>
-          <div class="hero-logo-ring"></div>
-          <div class="hero-logo-ring"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== ABOUT ====== -->
-  <section class="about" id="about">
-    <div class="container about-grid">
-      <div class="reveal-left">
-        <span class="section-tag blue">Sobre a mentoria</span>
-        <h2 class="section-title">Um sistema pensado<br>para a <span style="color: var(--blue)">sua</span> aprovação.</h2>
-        <p class="section-subtitle">
-          A Mentoria PRISMA foi desenvolvida para alunos que desejam ir além do estudo tradicional e utilizar estratégia, inteligência e plano de ação personalizado para alcançar sua aprovação.
-        </p>
-
-        <div class="about-features stagger-children">
-          <div class="about-feature">
-            <div class="about-feature-icon blue">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            </div>
-            <div>
-              <h4>Planejamento Estratégico</h4>
-              <p>Cronograma personalizado com foco na sua meta de aprovação.</p>
-            </div>
-          </div>
-
-          <div class="about-feature">
-            <div class="about-feature-icon red">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-            </div>
-            <div>
-              <h4>Mentalidade de Alto Desempenho</h4>
-              <p>Desenvolva a base psicológica para sustentar alto rendimento.</p>
-            </div>
-          </div>
-
-          <div class="about-feature">
-            <div class="about-feature-icon navy">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/></svg>
-            </div>
-            <div>
-              <h4>Acompanhamento Direcionado</h4>
-              <p>Cada aluno estuda com foco na sua linha de chegada.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-visual reveal-right">
-        <div class="about-prism-graphic">
-          <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Animated prism graphic -->
-            <defs>
-              <linearGradient id="grad-blue" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#1B2B5B;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#4A9FE5;stop-opacity:1" />
-              </linearGradient>
-              <linearGradient id="grad-red" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#C41E3A;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#FF4757;stop-opacity:1" />
-              </linearGradient>
-              <filter id="glow">
-                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-                <feMerge>
-                  <feMergeNode in="coloredBlur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-
-            <!-- Outer ring -->
-            <circle cx="200" cy="200" r="180" stroke="url(#grad-blue)" stroke-width="1" fill="none" opacity="0.2">
-              <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="30s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="200" cy="200" r="160" stroke="url(#grad-red)" stroke-width="1" fill="none" opacity="0.15">
-              <animateTransform attributeName="transform" type="rotate" from="360 200 200" to="0 200 200" dur="25s" repeatCount="indefinite"/>
-            </circle>
-
-            <!-- Central prism shape -->
-            <polygon points="200,60 320,300 80,300" fill="none" stroke="url(#grad-blue)" stroke-width="2" opacity="0.6" filter="url(#glow)">
-              <animate attributeName="opacity" values="0.4;0.8;0.4" dur="4s" repeatCount="indefinite"/>
-            </polygon>
-
-            <!-- Inner triangles -->
-            <polygon points="200,100 280,280 120,280" fill="url(#grad-blue)" opacity="0.08"/>
-            <polygon points="200,120 260,260 140,260" fill="url(#grad-red)" opacity="0.06"/>
-
-            <!-- Light beam effect -->
-            <line x1="200" y1="60" x2="80" y2="300" stroke="#4A9FE5" stroke-width="1.5" opacity="0.3" filter="url(#glow)">
-              <animate attributeName="opacity" values="0.1;0.4;0.1" dur="3s" repeatCount="indefinite"/>
-            </line>
-            <line x1="200" y1="60" x2="320" y2="300" stroke="#E32636" stroke-width="1.5" opacity="0.3" filter="url(#glow)">
-              <animate attributeName="opacity" values="0.1;0.4;0.1" dur="3s" repeatCount="indefinite" begin="1.5s"/>
-            </line>
-
-            <!-- Letters P R I S M A around the shape -->
-            <text x="200" y="180" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="900" font-size="48" fill="url(#grad-blue)" opacity="0.15">PRISMA</text>
-
-            <!-- Dots on vertices -->
-            <circle cx="200" cy="60" r="4" fill="#4A9FE5" filter="url(#glow)">
-              <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="80" cy="300" r="4" fill="#1B2B5B" filter="url(#glow)">
-              <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite" begin="0.7s"/>
-            </circle>
-            <circle cx="320" cy="300" r="4" fill="#E32636" filter="url(#glow)">
-              <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite" begin="1.4s"/>
-            </circle>
-
-            <!-- Orbiting dot -->
-            <circle r="3" fill="#4A9FE5" opacity="0.8">
-              <animateMotion dur="8s" repeatCount="indefinite" path="M200,60 Q340,180 320,300 Q200,350 80,300 Q20,180 200,60"/>
-            </circle>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== METHOD PRISMA ====== -->
-  <section class="method" id="method">
-    <div class="container">
-      <div class="method-header reveal">
-        <span class="section-tag red">Metodologia</span>
-        <h2 class="section-title">O Método PRISMA</h2>
-        <p class="section-subtitle">
-          Um sistema estratégico de aprovação que transforma esforço em resultado real de prova. Quando o objetivo é individual, a estratégia também precisa ser.
-        </p>
-      </div>
-
-      <div class="prisma-grid stagger-children">
-        <!-- P -->
-        <div class="prisma-card" style="--card-accent: #2E5CB8; --card-gradient: linear-gradient(135deg, #1B2B5B, #4A9FE5);">
-          <div class="prisma-card-letter">P</div>
-          <div class="prisma-card-title">Planejamento Estratégico</div>
-          <p class="prisma-card-desc">Todo processo começa com clareza de objetivo.</p>
-          <ul class="prisma-card-list">
-            <li>Definição do curso e universidade desejada</li>
-            <li>Análise da meta de pontuação necessária</li>
-            <li>Estruturação de um cronograma estratégico</li>
-            <li>Mapeamento de caminhos reais de aprovação</li>
+          <ul class="hero-proof">
+            <li><strong>829,5</strong><span>média do Mário no ENEM</span></li>
+            <li><strong>+900</strong><span>alunos impactados</span></li>
+            <li><strong>5 anos</strong><span>mentorando vestibulandos</span></li>
           </ul>
         </div>
-
-        <!-- R -->
-        <div class="prisma-card" style="--card-accent: #4A9FE5; --card-gradient: linear-gradient(135deg, #2E5CB8, #6BB8F0);">
-          <div class="prisma-card-letter">R</div>
-          <div class="prisma-card-title">Rastreamento de Desempenho</div>
-          <p class="prisma-card-desc">Não existe evolução sem análise.</p>
-          <ul class="prisma-card-list">
-            <li>Avaliação integrativa de desempenho</li>
-            <li>Leitura estratégica de simulados</li>
-            <li>Identificação de lacunas de conteúdo</li>
-            <li>Priorização de temas com maior impacto na nota</li>
-          </ul>
-        </div>
-
-        <!-- I -->
-        <div class="prisma-card" style="--card-accent: #E32636; --card-gradient: linear-gradient(135deg, #C41E3A, #FF4757);">
-          <div class="prisma-card-letter">I</div>
-          <div class="prisma-card-title">Inteligência de Prova</div>
-          <p class="prisma-card-desc">Saber o conteúdo é importante, mas saber fazer prova é decisivo.</p>
-          <ul class="prisma-card-list">
-            <li>Estratégias de resolução de questões</li>
-            <li>Gestão eficiente do tempo de prova</li>
-            <li>Leitura estratégica de enunciados</li>
-            <li>Técnicas de decisão sob pressão</li>
-          </ul>
-        </div>
-
-        <!-- S -->
-        <div class="prisma-card" style="--card-accent: #1B2B5B; --card-gradient: linear-gradient(135deg, #0F1A3A, #2E5CB8);">
-          <div class="prisma-card-letter">S</div>
-          <div class="prisma-card-title">Sistema de Execução</div>
-          <p class="prisma-card-desc">Estratégia só gera resultado quando vira ação.</p>
-          <ul class="prisma-card-list">
-            <li>Organização do cronograma de estudos</li>
-            <li>Listas de exercícios direcionadas</li>
-            <li>Ferramentas práticas de estudo</li>
-            <li>Métodos de revisão eficientes</li>
-            <li>Construção de uma rotina sustentável</li>
-          </ul>
-        </div>
-
-        <!-- M -->
-        <div class="prisma-card" style="--card-accent: #6BB8F0; --card-gradient: linear-gradient(135deg, #4A9FE5, #6BB8F0);">
-          <div class="prisma-card-letter">M</div>
-          <div class="prisma-card-title">Mentalidade de Alto Desempenho</div>
-          <p class="prisma-card-desc">A aprovação também depende da mentalidade.</p>
-          <ul class="prisma-card-list">
-            <li>Disciplina constante</li>
-            <li>Consistência ao longo da preparação</li>
-            <li>Controle emocional diante da pressão</li>
-            <li>Relação saudável com erros e frustrações</li>
-          </ul>
-        </div>
-
-        <!-- A (full width) -->
-        <div class="prisma-card full-width">
-          <div class="prisma-card-letter">A</div>
-          <div class="prisma-card-title">Aprovação</div>
-          <p class="prisma-card-desc">
-            Quando esses pilares funcionam de forma integrada, o estudo deixa de ser apenas esforço e passa a ser um sistema estratégico de resultado. O Método PRISMA transforma estudo em estratégia — e estratégia em aprovação.
-          </p>
+        <div class="hero-visual">
+          <img class="hero-photo" src="img/mario-hero.jpg" alt="Mário Machado, mentor da Mentoria PRISMA, Medicina UFG" width="980" height="1393" fetchpriority="high">
+          <img class="hero-float" src="img/cronograma-dia.jpg" alt="Planejamento do dia na plataforma PRISMA" loading="lazy">
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ====== PLANS ====== -->
-  <section class="plans" id="plans">
-    <div class="container">
-      <div class="plans-header reveal">
-        <span class="section-tag blue">Planos</span>
-        <h2 class="section-title">Escolha o plano ideal<br>para a sua jornada</h2>
-        <p class="section-subtitle">
-          Três modalidades de mentoria para atender diferentes níveis de acompanhamento. Escolha a que melhor se encaixa no seu objetivo.
-        </p>
-      </div>
-
-      <div class="plans-grid stagger-children">
-
-        <!-- Plano Coletivo -->
-        <div class="plan-card" style="--card-border: linear-gradient(135deg, #2E5CB8, #4A9FE5);">
-          <div class="plan-icon">📘</div>
-          <div class="plan-name">Plano Coletivo</div>
-          <div class="plan-desc">Ideal para quem quer começar com uma base estratégica sólida e acesso à comunidade.</div>
-          <div class="plan-price">
-            <span class="currency">R$</span>
-            <span class="amount">497</span>
-            <span class="period">/ano</span>
-          </div>
-          <div class="plan-divider"></div>
-          <ul class="plan-features">
-            <li>
-              <span class="check">✓</span>
-              Acesso completo à plataforma
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Participação nas mentorias coletivas
-            </li>
-            <li>
-              <span class="check">✓</span>
-              1 mentoria individual de orientação estratégica
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Listas de todos os conteúdos do 2º dia do ENEM com questões selecionadas a dedo, gradação de dificuldade e resolução comentada
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Listas de revisão prontas para usar ao longo do ano
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Material completo de revisão de reta final incluso
-            </li>
+    <!-- ====== IMAGINE ====== -->
+    <section class="section light">
+      <div class="container split">
+        <div>
+          <span class="eyebrow red">A preparação que você gostaria de ter</span>
+          <h2>Imagine começar cada dia sabendo exatamente o que fazer para se aproximar da sua aprovação.</h2>
+          <p class="strong">Sem precisar decidir sozinho:</p>
+          <ul class="checklist">
+            <li>O que estudar hoje.</li>
+            <li>Quando revisar.</li>
+            <li>Quantas questões resolver.</li>
+            <li>Quais conteúdos priorizar.</li>
+            <li>O que mudar quando os resultados não vierem.</li>
           </ul>
-          <p class="plan-mentor-hint">Ao clicar, você escolherá seu mentor</p>
-          <a href="#" class="plan-btn" data-plan="Plano Coletivo">Garantir minha vaga</a>
+        </div>
+        <figure class="shot">
+          <img src="img/plataforma-dia.jpg" alt="Exemplo real de planejamento com conteúdos, tempo de cada bloco e revisões programadas" loading="lazy">
+          <figcaption>Exemplo real: conteúdos, tempo de cada bloco e revisões já programadas.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====== PROBLEMA ====== -->
+    <section class="section dark">
+      <div class="container">
+        <span class="eyebrow coral">O problema não é apenas falta de esforço</span>
+        <h2 class="narrow">Estudar muito não significa, necessariamente, estar estudando da maneira certa.</h2>
+        <div class="grid-4 cards-dark">
+          <div class="card"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><h3>Muito esforço</h3></div>
+          <div class="card"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><h3>Pouca clareza</h3></div>
+          <div class="card"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><h3>Dúvidas constantes</h3></div>
+          <div class="card"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 16l3-3 2 2 4-4"/></svg><h3>Evolução incerta</h3></div>
         </div>
 
-        <!-- Plano Individual (Featured) -->
-        <div class="plan-card featured" style="--card-border: linear-gradient(135deg, #E32636, #4A9FE5);">
-          <span class="plan-badge popular">Mais popular</span>
-          <div class="plan-icon">📗</div>
-          <div class="plan-name">Plano Individual</div>
-          <div class="plan-desc">Para alunos que desejam acompanhamento mais próximo e orientação contínua.</div>
-          <div class="plan-price">
-            <span class="currency">R$</span>
-            <span class="amount">1.500</span>
-            <span class="period">/ano</span>
+        <div class="risk">
+          <div class="risk-text">
+            <span class="eyebrow light">O custo de continuar sem ajustes</span>
+            <h3>O maior risco não é errar uma questão.</h3>
+            <p>É passar meses repetindo erros que poderiam ter sido corrigidos antes.</p>
           </div>
-          <div class="plan-divider"></div>
-          <ul class="plan-features">
-            <li>
-              <span class="check">✓</span>
-              Acesso completo à plataforma
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Participação nas mentorias coletivas
-            </li>
-            <li>
-              <span class="check">✓</span>
-              1 mentoria individual por mês
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Acesso direto ao WhatsApp do mentor para dúvidas e direcionamentos
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Acesso ao curso de questões-modelo da Mentoria (Padrões do ENEM)
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Listas de todos os conteúdos do 2º dia do ENEM com questões selecionadas a dedo
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Listas de revisão prontas para usar ao longo do ano
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Material completo de revisão de reta final incluso
-            </li>
-          </ul>
-          <p class="plan-mentor-hint">Ao clicar, você escolherá seu mentor</p>
-          <a href="#" class="plan-btn" data-plan="Plano Individual">Garantir minha vaga</a>
+          <div class="timeline" aria-hidden="true">
+            <div class="tl-bar"><span class="tl-fill"></span></div>
+            <div class="tl-labels"><span>Pequeno erro de estratégia</span><span>Identificado tarde demais</span></div>
+            <div class="tl-months"><span>JAN</span><b>FEV</b><span>MAR</span><span>ABR</span><span>MAI</span><span>JUN</span><b>JUL</b><span>AGO</span><span>SET</span><span>OUT</span><span>NOV</span></div>
+          </div>
         </div>
 
-        <!-- Plano Premium -->
-        <div class="plan-card" style="--card-border: linear-gradient(135deg, #C41E3A, #FF4757);">
-          <div class="plan-icon">📙</div>
-          <div class="plan-name">Plano Premium</div>
-          <div class="plan-desc">A experiência mais completa da Mentoria PRISMA, com acompanhamento intensivo e altamente personalizado.</div>
-          <div class="plan-price">
-            <span class="currency">R$</span>
-            <span class="amount">2.000</span>
-            <span class="period">/ano</span>
+        <p class="question">Quem está ajustando sua estratégia enquanto você estuda?</p>
+      </div>
+    </section>
+
+    <!-- ====== POSICIONAMENTO ====== -->
+    <section class="section dark-2">
+      <div class="container">
+        <span class="eyebrow coral">O posicionamento da Prisma</span>
+        <h2>Você cuida da execução. <span class="coral">Nós cuidamos da estratégia.</span></h2>
+        <div class="grid-2">
+          <div class="role role-blue">
+            <h3>Você</h3>
+            <ul class="checklist">
+              <li>Estuda</li><li>Resolve questões</li><li>Faz simulados</li><li>Executa o planejamento</li>
+            </ul>
           </div>
-          <div class="plan-divider"></div>
-          <ul class="plan-features">
-            <li>
-              <span class="check">✓</span>
-              Acesso completo à plataforma
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Participação nas mentorias coletivas
-            </li>
-            <li>
-              <span class="check">✓</span>
-              2 mentorias individuais por mês
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Contato prioritário via WhatsApp
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Listas de exercícios personalizadas de acordo com o desempenho do aluno
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Acesso ao curso de questões-modelo da Mentoria (Padrões do ENEM)
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Listas de todos os conteúdos do 2º dia do ENEM com questões selecionadas a dedo
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Listas de revisão prontas para usar ao longo do ano
-            </li>
-            <li>
-              <span class="check">✓</span>
-              Material completo de revisão de reta final incluso
-            </li>
-          </ul>
-          <p class="plan-mentor-hint">Ao clicar, você escolherá seu mentor</p>
-          <a href="#" class="plan-btn" data-plan="Plano Premium">Garantir minha vaga</a>
+          <div class="role role-coral">
+            <h3>Prisma</h3>
+            <ul class="checklist">
+              <li>Planeja</li><li>Analisa resultados</li><li>Identifica prioridades</li><li>Orienta e ajusta</li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted center-m">Você não precisa tomar todas as decisões sozinho.</p>
+      </div>
+    </section>
+
+    <!-- ====== COMO FUNCIONA ====== -->
+    <section class="section light" id="como-funciona">
+      <div class="container split">
+        <div>
+          <span class="eyebrow red">O início do acompanhamento</span>
+          <h2>Sua preparação não começa com um cronograma pronto.</h2>
+          <p class="sub blue">Começa com um diagnóstico individual.</p>
+          <ol class="steps">
+            <li><span>1</span>Entendemos sua realidade e rotina.</li>
+            <li><span>2</span>Avaliamos seu nível atual.</li>
+            <li><span>3</span>Identificamos suas prioridades.</li>
+            <li class="hl"><span>4</span><strong>Construímos seu planejamento personalizado.</strong></li>
+          </ol>
+        </div>
+        <figure class="shot">
+          <img src="img/diagnostico.jpg" alt="Painel de cronograma com previsão de término por matéria" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====== ACOMPANHAMENTO ====== -->
+    <section class="section white">
+      <div class="container split">
+        <div>
+          <span class="eyebrow red">O maior diferencial: acompanhamento de perto</span>
+          <h2>Você não vai ter que enfrentar suas dificuldades sozinho.</h2>
+          <div class="feature">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg>
+            <div><h3>Encontros individuais</h3><p>Para analisar sua preparação e tomar decisões estratégicas.</p></div>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>
+            <div><h3>Acesso direto ao WhatsApp</h3><p>Para tirar dúvidas sobre a preparação em qualquer dia.</p></div>
+          </div>
+          <p class="punch red">Acompanhamento que não fica restrito às reuniões.</p>
+        </div>
+        <div class="collage">
+          <img src="img/encontros.jpg" alt="Encontros individuais por vídeo com alunos" loading="lazy">
+          <img src="img/chat-acompanhamento.jpg" alt="Conversa de acompanhamento pelo WhatsApp" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== METRICAS ====== -->
+    <section class="section dark">
+      <div class="container">
+        <span class="eyebrow coral">Análise de métricas</span>
+        <h2>Você não precisa adivinhar se está evoluindo.</h2>
+        <p class="lead-sm">Nós analisamos os seus resultados para identificar o que precisa mudar.</p>
+        <div class="split split-wide">
+          <figure class="shot shot-dark"><img src="img/metricas.jpg" alt="Relatório com horas de estudo, questões por dia e desempenho" loading="lazy"></figure>
+          <div class="stack">
+            <div class="mini"><h3>Evolução</h3><p>Horas, questões e taxa de acerto por matéria.</p></div>
+            <div class="mini"><h3>Dificuldades identificadas</h3><p>Onde os erros se repetem e por quê.</p></div>
+            <div class="mini mini-coral"><h3>Próximos ajustes</h3><p>O que muda no seu planejamento.</p></div>
+            <p class="punch blue">Acompanhamento baseado em desempenho, não em achismos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PLATAFORMA ====== -->
+    <section class="section light" id="plataforma">
+      <div class="container">
+        <span class="eyebrow red">A plataforma de acompanhamento</span>
+        <h2>Sua preparação organizada em um único lugar.</h2>
+        <p class="lead-sm dark-text">Planejamento, execução, desempenho e materiais conectados ao seu acompanhamento.</p>
+        <div class="grid-2 shots">
+          <figure class="shot"><img src="img/dashboard.jpg" alt="Painel inicial com atividades do dia, pendências e estatísticas" loading="lazy"></figure>
+          <figure class="shot"><img src="img/cronometro.jpg" alt="Cronômetro de estudos e histórico semanal" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== BANCO DE QUESTÕES ====== -->
+    <section class="section dark">
+      <div class="container split split-wide">
+        <div>
+          <span class="eyebrow coral">Banco de questões</span>
+          <h2>Questões, provas e análise em um só lugar.</h2>
+          <div class="numbers">
+            <div><strong>24 mil+</strong><span>questões por matéria, assunto e dificuldade</span></div>
+            <div><strong>568</strong><span>provas de ENEM e vestibulares</span></div>
+          </div>
+          <p class="muted">Análises das <strong>suas</strong> provas em 2027 em um nível de detalhe pensado para <strong>ajustar sua preparação e sua estratégia de prova</strong>.</p>
+        </div>
+        <figure class="shot shot-dark"><img src="img/banco-questoes.jpg" alt="Banco de questões com estatísticas de aproveitamento" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- ====== O QUE MAIS ESTÁ INCLUSO ====== -->
+    <section class="section light">
+      <div class="container">
+        <span class="eyebrow red">Aulas, encontros e materiais</span>
+        <h2>Além de saber o que estudar, você vai aprender a estudar melhor.</h2>
+        <p class="lead-sm dark-text">Com base em neurociência do aprendizado e em 5 anos de experiência como mentor.</p>
+
+        <div class="grid-3 feature-cards">
+          <article class="fcard">
+            <h3>Aulas gravadas + 1 encontro coletivo por mês</h3>
+            <p>Orientações práticas sobre planejamento, revisão, correção de questões, simulados, estratégia de prova e retenção do conteúdo.</p>
+            <img src="img/depo-aulas.jpg" alt="Depoimento de aluno sobre a aula de orientação" loading="lazy">
+          </article>
+          <article class="fcard">
+            <h3>Curso de questões-modelo</h3>
+            <p>O contexto da questão muda a cada prova, mas a estrutura de cobrança se repete. Você reconhece o modelo e resolve com mais segurança.</p>
+            <img src="img/questoes-modelo.jpg" alt="Aula do curso de questões-modelo" loading="lazy">
+          </article>
+          <article class="fcard fcard-dark">
+            <img class="mat2x-logo" src="img/logo-mat2x.png" alt="Matemática no 2x" loading="lazy">
+            <h3>Matemática no 2x</h3>
+            <p>Curso completo + plataforma de treinamento de cálculo mental: base matemática, técnicas de cálculo, treinamento e mais fluência.</p>
+            <img src="img/mat2x-plataforma.jpg" alt="Plataforma de treino de cálculo mental" loading="lazy">
+          </article>
         </div>
 
+        <div class="grid-4 materials">
+          <div class="mcard"><h3>Banco de questões</h3><p>Prática direcionada</p></div>
+          <div class="mcard"><h3>Listas de revisão</h3><p>Retomar e consolidar conteúdos</p></div>
+          <div class="mcard"><h3>Listas do 2º dia</h3><p>Natureza e Matemática</p></div>
+          <div class="mcard mcard-red"><h3>Material de reta final</h3><p>Priorizar, revisar e treinar a prova</p></div>
+        </div>
+        <p class="punch">Você foca em fazer. <span class="red">Nós definimos as prioridades.</span></p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ====== MENTORS ====== -->
-  <section class="mentors" id="mentors">
-    <div class="container">
-      <div class="mentors-header reveal">
-        <span class="section-tag blue">Equipe</span>
-        <h2 class="section-title">Conheça os mentores</h2>
-        <p class="section-subtitle">
-          Aprovados em Medicina e especialistas em estratégia de prova, nossos mentores já passaram pelo que você está vivendo — e vão te guiar até a aprovação.
-        </p>
+    <!-- ====== JORNADA ====== -->
+    <section class="section white">
+      <div class="container">
+        <span class="eyebrow red">A jornada do aluno em 2027</span>
+        <h2>Do primeiro planejamento à última revisão: você terá acompanhamento durante toda a preparação.</h2>
+        <div class="grid-4 journey">
+          <div class="jstep"><span class="jlabel">Início</span><img src="img/jornada-1.jpg" alt="" loading="lazy"><h3>Diagnóstico e planejamento</h3><p>Definir prioridades e organizar a rotina.</p></div>
+          <div class="jstep"><span class="jlabel">Desenvolvimento</span><img src="img/jornada-2.jpg" alt="" loading="lazy"><h3>Execução e acompanhamento</h3><p>Estudar, revisar, treinar e analisar resultados.</p></div>
+          <div class="jstep"><span class="jlabel">Evolução</span><img src="img/jornada-3.jpg" alt="" loading="lazy"><h3>Reavaliação e ajustes</h3><p>Corrigir dificuldades e atualizar a estratégia.</p></div>
+          <div class="jstep jstep-red"><span class="jlabel">Reta final</span><img src="img/jornada-4.jpg" alt="" loading="lazy"><h3>Preparação para a prova</h3><p>Consolidar o aprendizado e otimizar a execução.</p></div>
+        </div>
+        <p class="punch">Uma estratégia que evolui junto com você.</p>
       </div>
+    </section>
 
-      <div class="mentors-grid stagger-children">
-
-        <!-- Mário -->
-        <div class="mentor-card">
-          <div class="mentor-photo">
-            <img src="https://i.ibb.co/LD8p7QdQ/foto-rosto-m-rio-meio-medico-site.jpg" alt="Mário">
-          </div>
-          <div class="mentor-info">
-            <h3 class="mentor-name">Mário</h3>
-            <p class="mentor-role">Medicina - UFG</p>
-            <p class="mentor-bio">
-              Aprovado em Medicina na UFG com média de 829,5 estudando por conta própria. Especialista em estratégia de prova e orientação de estudos, acumula mais de 3 anos de experiência guiando alunos até a aprovação em Medicina.
-            </p>
-            <div class="mentor-stats-grid">
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">829,5</span>
-                <span class="mentor-stat-desc">Média Geral</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">4 anos</span>
-                <span class="mentor-stat-desc">Experiência</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">159/180</span>
-                <span class="mentor-stat-desc">Acertos</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">3x 900+</span>
-                <span class="mentor-stat-desc">Matemática</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">43/45</span>
-                <span class="mentor-stat-desc">Matemática</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">42/45</span>
-                <span class="mentor-stat-desc">Humanas</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">40/45</span>
-                <span class="mentor-stat-desc">Linguagens</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">39/45</span>
-                <span class="mentor-stat-desc">Natureza</span>
+    <!-- ====== MENTORES ====== -->
+    <section class="section dark" id="mentores">
+      <div class="container">
+        <span class="eyebrow coral">Quem estará por trás da sua preparação</span>
+        <h2>Você terá a experiência de quem já percorreu esse caminho.</h2>
+        <div class="grid-2 mentors">
+          <article class="mentor">
+            <img src="img/mario.jpg" alt="Mário Machado" loading="lazy">
+            <div class="mentor-body">
+              <h3>Mário Machado</h3>
+              <p class="role-line">Medicina · UFG</p>
+              <div class="stats">
+                <div><strong>829,5</strong><span>de média no ENEM</span></div>
+                <div><strong>5 anos</strong><span>mentorando vestibulandos</span></div>
+                <div><strong>+900</strong><span>alunos impactados com mentorias, aulas e materiais</span></div>
+                <div><strong class="coral">3× 900+</strong><span>em Matemática</span></div>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- Cayan -->
-        <div class="mentor-card">
-          <div class="mentor-photo">
-            <img src="https://i.ibb.co/KjZNG6Sz/foto-cayan-rosto.jpg" alt="Cayan Xavier">
-          </div>
-          <div class="mentor-info">
-            <h3 class="mentor-name">Cayan Xavier</h3>
-            <p class="mentor-role">Medicina - UFG</p>
-            <p class="mentor-bio">
-              Com mais de 800 pontos de média no ENEM e impressionantes 921,5 em Matemática, Cayan é especialista em microdados do ENEM, estratégia de prova e comportamento de alto rendimento. Desde 2023 transforma o tempo de estudo de seus alunos em resultados reais, guiando-os pelo caminho mais inteligente até a aprovação.
-            </p>
-            <div class="mentor-stats-grid">
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">807</span>
-                <span class="mentor-stat-desc">Média Geral</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">921,5</span>
-                <span class="mentor-stat-desc">Matemática</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">+3 anos</span>
-                <span class="mentor-stat-desc">Experiência</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">150+</span>
-                <span class="mentor-stat-desc">Acertos</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">41/45</span>
-                <span class="mentor-stat-desc">Matemática</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">37/45</span>
-                <span class="mentor-stat-desc">Linguagens</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">37/45</span>
-                <span class="mentor-stat-desc">Humanas</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">37/45</span>
-                <span class="mentor-stat-desc">Natureza</span>
+          </article>
+          <article class="mentor">
+            <img src="https://i.ibb.co/KjZNG6Sz/foto-cayan-rosto.jpg" alt="Cayan Xavier" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar-fallback',textContent:'CX'}))">
+            <div class="mentor-body">
+              <h3>Cayan Xavier</h3>
+              <p class="role-line">Medicina · UFG</p>
+              <p class="bio">Especialista em microdados do ENEM, estratégia de prova e comportamento de alto rendimento. Acompanha alunos desde 2023.</p>
+              <div class="stats">
+                <div><strong>807</strong><span>de média no ENEM</span></div>
+                <div><strong class="coral">921,5</strong><span>em Matemática</span></div>
+                <div><strong>+3 anos</strong><span>de experiência</span></div>
+                <div><strong>150+</strong><span>acertos no ENEM</span></div>
               </div>
             </div>
-          </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== RESULTADOS ====== -->
+    <section class="section light" id="resultados">
+      <div class="container">
+        <span class="eyebrow red">Resultados de alunos acompanhados</span>
+        <h2>Você não precisa acreditar apenas no que estamos dizendo.</h2>
+        <p class="lead-sm dark-text">Veja a experiência de quem já passou pelo nosso acompanhamento.</p>
+        <div class="grid-2 cases">
+          <figure class="case"><span class="eyebrow blue">Caso real 01 · Evolução</span><img src="img/caso-evolucao.jpg" alt="Linha do tempo feita pela aluna com notas e acertos de cada ano" loading="lazy"><figcaption>Linha do tempo feita pela própria aluna, com notas e acertos de cada ano.</figcaption></figure>
+          <figure class="case"><span class="eyebrow red">Caso real 02 · Organização</span><img src="img/caso-organizacao.jpg" alt="Mensagens de aluno sobre a rotina de estudos" loading="lazy"><figcaption>Uma rotina possível de cumprir, montada para a realidade do aluno.</figcaption></figure>
         </div>
 
-        <!-- João Ribeiro -->
-        <div class="mentor-card">
-          <div class="mentor-photo">
-            <img src="https://i.ibb.co/pvy8rmD2/FOTO-JO-O-ROSTO.jpg" alt="João Ribeiro">
-          </div>
-          <div class="mentor-info">
-            <h3 class="mentor-name">João Ribeiro</h3>
-            <p class="mentor-role">Medicina - UFF</p>
-            <p class="mentor-bio">
-              Aprovado em Medicina na UFF com média ponderada de 816,91 e 160/180 acertos. João acertou 155+ duas vezes e traz a vivência real de quem passou por cursinho, estudo em casa e conciliação com trabalho.
-            </p>
-            <div class="mentor-stats-grid">
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">816,9</span>
-                <span class="mentor-stat-desc">Média Ponderada</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">160/180</span>
-                <span class="mentor-stat-desc">Acertos</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">940</span>
-                <span class="mentor-stat-desc">Redação</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">43/45</span>
-                <span class="mentor-stat-desc">Linguagens</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">37/45</span>
-                <span class="mentor-stat-desc">Humanas</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">42/45</span>
-                <span class="mentor-stat-desc">Naturezas</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">38/45</span>
-                <span class="mentor-stat-desc">Matemática</span>
-              </div>
-              <div class="mentor-stat-item">
-                <span class="mentor-stat-value">2x 40+</span>
-                <span class="mentor-stat-desc">Linguagens</span>
-              </div>
-            </div>
-          </div>
+        <h3 class="h3-section">Nas palavras dos alunos</h3>
+        <div class="testimonials" role="list">
+          <img role="listitem" src="img/depo-1.jpg" alt="Depoimento: me sentindo bem mais acolhida e segura" loading="lazy">
+          <img role="listitem" src="img/depo-2.jpg" alt="Depoimento: a mentoria é impecável" loading="lazy">
+          <img role="listitem" src="img/depo-3.jpg" alt="Depoimento: 4 questões seguidas de física" loading="lazy">
+          <img role="listitem" src="img/depo-4.jpg" alt="Depoimento: 43/45 naturezas e 40/45 matemática no simulado" loading="lazy">
+          <img role="listitem" src="img/depo-questoes-modelo.jpg" alt="Depoimento sobre o curso de questões-modelo" loading="lazy">
         </div>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== MENTOR SELECTION MODAL ====== -->
-  <div class="modal-overlay" id="mentorModal">
-    <div class="modal-content">
-      <button class="modal-close" id="modalClose" aria-label="Fechar">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-      <div class="modal-header">
-        <h3 class="modal-title">Escolha seu mentor</h3>
-        <p class="modal-plan-name" id="modalPlanName"></p>
-        <p class="modal-subtitle">Selecione o mentor com quem deseja iniciar sua jornada:</p>
-      </div>
-      <div class="modal-mentors">
-        <div class="modal-mentor-btn modal-mentor-btn--disabled">
-          <img class="modal-mentor-avatar" src="https://i.ibb.co/LD8p7QdQ/foto-rosto-m-rio-meio-medico-site.jpg" alt="Mário">
-          <div class="modal-mentor-info">
-            <strong>Mário</strong>
-            <span>Medicina - UFG</span>
-          </div>
-          <span class="modal-mentor-esgotado">Vagas esgotadas</span>
+        <h3 class="h3-section">Alguns dos aprovados no último ano</h3>
+        <div class="grid-3 approved">
+          <figure><img src="img/aprovado-adis.jpg" alt="Adis, aprovado em Medicina na UFPE" loading="lazy"><figcaption><strong>Adis</strong> · <span class="red">Medicina UFPE</span></figcaption></figure>
+          <figure><img src="img/aprovado-joao.jpg" alt="João Ribeiro, aprovado em Medicina na UFF" loading="lazy"><figcaption><strong>João Ribeiro</strong> · <span class="red">Medicina UFF</span></figcaption></figure>
+          <figure><img src="img/aprovado-lucas.jpg" alt="Lucas, aprovado em Medicina na UFU" loading="lazy"><figcaption><strong>Lucas</strong> · <span class="red">Medicina UFU</span></figcaption></figure>
         </div>
-        <a href="#" class="modal-mentor-btn" data-mentor="cayan">
-          <img class="modal-mentor-avatar" src="https://i.ibb.co/KjZNG6Sz/foto-cayan-rosto.jpg" alt="Cayan Xavier">
-          <div class="modal-mentor-info">
-            <strong>Cayan Xavier</strong>
-            <span>Medicina - UFG</span>
-          </div>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-        <a href="#" class="modal-mentor-btn" data-mentor="joao">
-          <img class="modal-mentor-avatar" src="https://i.ibb.co/pvy8rmD2/FOTO-JO-O-ROSTO.jpg" alt="João Ribeiro">
-          <div class="modal-mentor-info">
-            <strong>João Ribeiro</strong>
-            <span>Medicina - UFF</span>
-          </div>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- ====== CTA ====== -->
-  <section class="cta" id="cta">
-    <div class="cta-bg-shapes">
-      <div class="cta-shape"></div>
-      <div class="cta-shape"></div>
-    </div>
-    <div class="container cta-content reveal-scale">
-      <h2 class="cta-title">Pronto para transformar estudo<br>em aprovação?</h2>
-      <p class="cta-subtitle">
-        O Método PRISMA transforma estudo em estratégia — e estratégia em aprovação. Comece agora e estude com a direção certa.
-      </p>
-      <div class="cta-buttons">
-        <a href="#plans" class="btn-primary">
-          Escolher meu plano
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+    <!-- ====== PLANOS ====== -->
+    <section class="section white" id="planos">
+      <div class="container">
+        <span class="eyebrow red">Investimento · Mentoria PRISMA 2027</span>
+        <h2>Escolha o nível de acompanhamento.</h2>
+        <p class="lead-sm dark-text">Turma a partir da semana de 04/01/2027, com acesso à plataforma antes do início.</p>
+
+        <!-- Coletiva -->
+        <article class="plan-coletiva">
+          <div class="pc-main">
+            <span class="tag">Mentoria Coletiva</span>
+            <h3>A estrutura completa da Prisma, com orientação em grupo.</h3>
+            <ul class="checklist two-col">
+              <li>Plataforma de acompanhamento e registro de estudos</li>
+              <li>Banco com 24 mil+ questões e 568 provas</li>
+              <li>Aulas gravadas com orientações de estudo</li>
+              <li>1 encontro coletivo por mês</li>
+              <li>Listas de revisão e do 2º dia</li>
+              <li>Material de revisão de reta final</li>
+            </ul>
+          </div>
+          <div class="pc-price">
+            <span class="small">Lote de lançamento · 30 primeiras vagas</span>
+            <div class="price"><span>R$</span>297</div>
+            <a href="#" class="btn btn-primary btn-block" data-cta="coletiva" data-plan="Mentoria Coletiva">Garantir minha vaga</a>
+            <span class="small muted-d">Inscrição direta, sem precisar agendar conversa.</span>
+          </div>
+        </article>
+
+        <h3 class="h3-section">Mentoria Individual</h3>
+        <p class="dark-text plans-note">Inclui tudo da coletiva, mais curso de questões-modelo, Matemática no 2x, acesso ao WhatsApp do mentor, relatórios de estudos e encontros individuais. Vai até o ENEM 2027 ou o seu último vestibular de 2027.</p>
+        <div class="grid-3 plans">
+          <article class="plan">
+            <h4>Mensal</h4>
+            <ul class="checklist">
+              <li>1 chamada de vídeo por mês</li>
+              <li>Relatório de estudos mensal</li>
+            </ul>
+            <div class="plan-price"><span class="small">12x de</span><div class="price"><span>R$</span>249,70</div><span class="small">ou R$ 2.497 à vista</span></div>
+            <span class="seats">6 vagas restantes</span>
+            <a href="#" class="btn btn-outline btn-block" data-cta="individual" data-plan="Individual Mensal">Quero este plano</a>
+          </article>
+          <article class="plan">
+            <h4>Quinzenal</h4>
+            <ul class="checklist">
+              <li>2 chamadas de vídeo por mês</li>
+              <li>Relatório de estudos quinzenal</li>
+            </ul>
+            <div class="plan-price"><span class="small">12x de</span><div class="price"><span>R$</span>399,70</div><span class="small">ou R$ 3.997 à vista</span></div>
+            <span class="seats">3 vagas restantes</span>
+            <a href="#" class="btn btn-outline btn-block" data-cta="individual" data-plan="Individual Quinzenal">Quero este plano</a>
+          </article>
+          <article class="plan plan-featured">
+            <div class="plan-head"><h4>Semanal</h4><span class="badge">Mais completo</span></div>
+            <ul class="checklist">
+              <li>4 chamadas de vídeo por mês</li>
+              <li>Relatório de estudos semanal</li>
+              <li>Área dos responsáveis, com relatórios semanais aos pais</li>
+              <li>1 chamada por mês com os responsáveis</li>
+            </ul>
+            <div class="plan-price"><span class="small">12x de</span><div class="price"><span>R$</span>599,70</div><span class="small">ou R$ 5.997 à vista</span></div>
+            <span class="seats">2 vagas restantes</span>
+            <a href="#" class="btn btn-primary btn-block" data-cta="individual" data-plan="Individual Semanal">Quero este plano</a>
+          </article>
+        </div>
+        <p class="fine">Até 12x no cartão ou pagamento mensal recorrente, sem comprometer o limite total do cartão. Nos planos individuais, você conversa com um mentor antes de fechar, para confirmar o plano certo para você.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ====== FOOTER ====== -->
+    <!-- ====== GRUPO GRATUITO (só aparece quando o link estiver configurado em js/main.js) ====== -->
+    <section class="section dark-2 free-group" id="grupo" hidden>
+      <div class="container free-inner">
+        <div>
+          <span class="eyebrow coral">Ainda decidindo?</span>
+          <h2>Entre no grupo gratuito de materiais e direcionamento para o ENEM 2027.</h2>
+          <p class="muted">Toda semana: materiais, simulados, listas de questões e orientações de estudo.</p>
+        </div>
+        <a href="#" class="btn btn-primary" data-cta="grupo">Entrar no grupo gratuito</a>
+      </div>
+    </section>
+
+    <!-- ====== FAQ ====== -->
+    <section class="section light" id="duvidas">
+      <div class="container narrow-c">
+        <span class="eyebrow red">Dúvidas frequentes</span>
+        <h2>Antes de começar</h2>
+        <div class="faq">
+          <details>
+            <summary>Quando a mentoria começa?</summary>
+            <p>A turma começa a partir da semana de 04/01/2027. Antes disso, você já recebe acesso à plataforma de registro de estudos, ao banco de questões e às aulas gravadas de orientação.</p>
+          </details>
+          <details>
+            <summary>Qual a diferença entre a mentoria coletiva e a individual?</summary>
+            <p>Na coletiva, você tem a plataforma, os materiais, as aulas gravadas e um encontro coletivo por mês. Na individual, você tem tudo isso mais chamadas individuais com o seu mentor, relatórios de estudo, acesso ao WhatsApp, o curso de questões-modelo e o Matemática no 2x.</p>
+          </details>
+          <details>
+            <summary>Até quando vai o acompanhamento individual?</summary>
+            <p>Até o ENEM 2027 ou o seu último vestibular de 2027.</p>
+          </details>
+          <details>
+            <summary>Serve para outros vestibulares além do ENEM?</summary>
+            <p>Sim. O banco tem provas de ENEM e de vestibulares, e o planejamento é montado para a sua meta.</p>
+          </details>
+          <details>
+            <summary>Como funciona o pagamento?</summary>
+            <p>Os planos individuais podem ser pagos em até 12x no cartão ou em pagamento mensal recorrente, que não compromete o limite total do cartão. A coletiva é contratada direto pelo botão da página.</p>
+          </details>
+          <details>
+            <summary>Quem vai me acompanhar?</summary>
+            <p>Os mentores Mário Machado e Cayan Xavier, ambos de Medicina na UFG.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== CTA FINAL ====== -->
+    <section class="section dark final">
+      <div class="container final-grid">
+        <div>
+          <img src="img/logo-prisma.png" alt="Prisma Mentoria" class="final-logo" loading="lazy">
+          <h2>Em 2027, você não precisa enfrentar sua preparação sozinho.</h2>
+          <p class="lead">Você se dedica aos estudos. Nós acompanhamos sua evolução e cuidamos da estratégia.</p>
+          <div class="hero-ctas">
+            <a href="#planos" class="btn btn-primary">Vamos construir sua aprovação juntos?</a>
+          </div>
+        </div>
+        <img class="final-photo" src="img/mario.jpg" alt="Mário Machado" loading="lazy">
+      </div>
+    </section>
+  </main>
+
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-logo">
-        <img src="https://i.ibb.co/1fYRjsYY/APENAS-IMAGEM-LOGO-PRISMA-MENTORIA-LOGO-VERS-O-AZUL-VERMELHA-E-BRANCO-1.png" alt="PRISMA">
-        <span>Mentoria PRISMA</span>
-      </div>
-      <div class="footer-text">© 2026 Mentoria PRISMA. Todos os direitos reservados.</div>
+      <img src="img/logo-prisma.png" alt="Prisma Mentoria" width="110" height="35" loading="lazy">
+      <span>© 2026 Mentoria PRISMA. Todos os direitos reservados.</span>
     </div>
   </footer>
+
+  <!-- Botão flutuante no celular -->
+  <a href="#planos" class="sticky-cta" id="stickyCta">Ver planos · coletiva por R$ 297</a>
 
   <script src="js/main.js"></script>
 </body>

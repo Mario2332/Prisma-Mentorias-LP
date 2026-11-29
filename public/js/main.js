@@ -1,370 +1,133 @@
 /* ========================================
-   MENTORIA PRISMA - Main JavaScript
+   MENTORIA PRISMA 2027 - Landing Page
    ======================================== */
 
+/* ---- CONFIGURAÇÃO: troque aqui os links ----
+   COLETIVA_CHECKOUT_URL: link de pagamento do Asaas da Mentoria Coletiva.
+     Enquanto estiver vazio, o botão da coletiva abre o WhatsApp com a mensagem da coletiva.
+   WHATSAPP_NUMERO: número que recebe os interessados nos planos individuais (só dígitos, com 55 e DDD).
+   GRUPO_GRATUITO_URL: convite do grupo gratuito no WhatsApp. Vazio = a seção do grupo fica escondida.
+   META_PIXEL_ID: ID do Pixel da Meta. Vazio = nenhum pixel é carregado.
+*/
+const CONFIG = {
+  COLETIVA_CHECKOUT_URL: '',
+  WHATSAPP_NUMERO: '5562999250014',
+  GRUPO_GRATUITO_URL: '',
+  META_PIXEL_ID: ''
+};
+
 document.addEventListener('DOMContentLoaded', () => {
-  initNavbar();
-  initScrollProgress();
-  initScrollReveal();
-  initParticles();
-  initFloatingShapes();
-  initSmoothScroll();
-  initCountUp();
-  initMentorModal();
+  initPixel();
+  initNav();
+  initCtas();
+  initFreeGroup();
+  initStickyCta();
+  initReveal();
 });
 
-/* ---- Navbar scroll effect ---- */
-function initNavbar() {
-  const navbar = document.querySelector('.navbar');
-  const navLinks = document.querySelectorAll('.navbar-links a:not(.navbar-cta-btn)');
-  const sections = document.querySelectorAll('section[id]');
-  const toggle = document.querySelector('.navbar-toggle');
-  const navMenu = document.querySelector('.navbar-links');
+/* ---- Meta Pixel (opcional) ---- */
+function initPixel() {
+  if (!CONFIG.META_PIXEL_ID) return;
+  /* eslint-disable */
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  /* eslint-enable */
+  window.fbq('init', CONFIG.META_PIXEL_ID);
+  window.fbq('track', 'PageView');
+}
 
-  // Scroll effect
-  let lastScroll = 0;
-  window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
+function track(event, params) {
+  if (typeof window.fbq === 'function') window.fbq('track', event, params || {});
+}
 
-    if (currentScroll > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+/* ---- Navbar ---- */
+function initNav() {
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('navToggle');
+  const links = document.querySelectorAll('#navLinks a');
 
-    // Active section detection
-    let current = '';
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop - 120;
-      const sectionHeight = section.offsetHeight;
-      if (currentScroll >= sectionTop && currentScroll < sectionTop + sectionHeight) {
-        current = section.getAttribute('id');
-      }
-    });
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === '#' + current) {
-        link.classList.add('active');
-      }
-    });
-
-    lastScroll = currentScroll;
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
-
-  // Mobile toggle
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      toggle.classList.toggle('open');
-      navMenu.classList.toggle('open');
-    });
-
-    // Close menu on link click
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        toggle.classList.remove('open');
-        navMenu.classList.remove('open');
-      });
-    });
-  }
+  links.forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
 }
 
-/* ---- Scroll progress bar ---- */
-function initScrollProgress() {
-  const progressBar = document.querySelector('.scroll-progress');
-  if (!progressBar) return;
-
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.pageYOffset;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercent = (scrollTop / docHeight) * 100;
-    progressBar.style.width = scrollPercent + '%';
-  });
+/* ---- CTAs ---- */
+function whatsappUrl(text) {
+  return 'https://wa.me/' + CONFIG.WHATSAPP_NUMERO + '?text=' + encodeURIComponent(text);
 }
 
-/* ---- Scroll reveal animations ---- */
-function initScrollReveal() {
-  const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children');
+function initCtas() {
+  document.querySelectorAll('[data-cta]').forEach(btn => {
+    const type = btn.getAttribute('data-cta');
+    const plan = btn.getAttribute('data-plan') || '';
+    let url = '#';
 
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px 0px -80px 0px',
-    threshold: 0.1
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, observerOptions);
-
-  revealElements.forEach(el => observer.observe(el));
-}
-
-/* ---- Particles canvas ---- */
-function initParticles() {
-  const canvas = document.getElementById('particles-canvas');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-  let animationId;
-
-  function resize() {
-    canvas.width = canvas.parentElement.offsetWidth;
-    canvas.height = canvas.parentElement.offsetHeight;
-  }
-
-  resize();
-  window.addEventListener('resize', resize);
-
-  class Particle {
-    constructor() {
-      this.reset();
+    if (type === 'coletiva') {
+      url = CONFIG.COLETIVA_CHECKOUT_URL ||
+        whatsappUrl('Olá! Quero garantir minha vaga na Mentoria Coletiva PRISMA 2027 (lote de R$ 297).');
+    } else if (type === 'individual') {
+      url = plan === 'Conversa inicial'
+        ? whatsappUrl('Olá! Vim pela página da Mentoria PRISMA 2027 e quero conversar com um mentor.')
+        : whatsappUrl('Olá! Tenho interesse na Mentoria PRISMA 2027, plano ' + plan + '. Podemos conversar?');
+    } else if (type === 'grupo') {
+      url = CONFIG.GRUPO_GRATUITO_URL || '#';
     }
 
-    reset() {
-      this.x = Math.random() * canvas.width;
-      this.y = Math.random() * canvas.height;
-      this.size = Math.random() * 2 + 0.5;
-      this.speedX = (Math.random() - 0.5) * 0.5;
-      this.speedY = (Math.random() - 0.5) * 0.5;
-      this.opacity = Math.random() * 0.5 + 0.1;
-      this.color = Math.random() > 0.5 ? '74, 159, 229' : '227, 38, 54';
+    btn.setAttribute('href', url);
+    if (url !== '#') {
+      btn.setAttribute('target', '_blank');
+      btn.setAttribute('rel', 'noopener');
     }
 
-    update() {
-      this.x += this.speedX;
-      this.y += this.speedY;
-
-      if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-      if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-    }
-
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
-      ctx.fill();
-    }
-  }
-
-  // Create particles
-  const particleCount = Math.min(60, Math.floor((canvas.width * canvas.height) / 15000));
-  for (let i = 0; i < particleCount; i++) {
-    particles.push(new Particle());
-  }
-
-  function connectParticles() {
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance < 150) {
-          const opacity = (1 - distance / 150) * 0.15;
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
-          ctx.lineWidth = 0.5;
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    particles.forEach(p => {
-      p.update();
-      p.draw();
-    });
-
-    connectParticles();
-    animationId = requestAnimationFrame(animate);
-  }
-
-  // Only animate when hero is visible
-  const heroObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animate();
-      } else {
-        cancelAnimationFrame(animationId);
-      }
-    });
-  }, { threshold: 0 });
-
-  heroObserver.observe(canvas.parentElement);
-}
-
-/* ---- Floating geometric shapes ---- */
-function initFloatingShapes() {
-  const container = document.querySelector('.hero-shapes');
-  if (!container) return;
-
-  const shapeTypes = ['triangle', 'circle', 'square', 'diamond'];
-
-  for (let i = 0; i < 15; i++) {
-    const shape = document.createElement('div');
-    const type = shapeTypes[Math.floor(Math.random() * shapeTypes.length)];
-    shape.classList.add('shape', type);
-
-    shape.style.left = Math.random() * 100 + '%';
-    shape.style.animationDuration = (Math.random() * 20 + 15) + 's';
-    shape.style.animationDelay = (Math.random() * 20) + 's';
-
-    container.appendChild(shape);
-  }
-}
-
-/* ---- Smooth scroll ---- */
-function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }
+    btn.addEventListener('click', () => {
+      if (type === 'coletiva') track('InitiateCheckout', { content_name: plan, value: 297, currency: 'BRL' });
+      else if (type === 'individual') track('Contact', { content_name: plan });
+      else if (type === 'grupo') track('Lead', { content_name: 'Grupo gratuito ENEM 2027' });
     });
   });
 }
 
-/* ---- Count-up animation ---- */
-function initCountUp() {
-  const counters = document.querySelectorAll('[data-count]');
-  if (!counters.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = parseInt(el.getAttribute('data-count'));
-        const suffix = el.getAttribute('data-suffix') || '';
-        const prefix = el.getAttribute('data-prefix') || '';
-        const duration = 2000;
-        const start = performance.now();
-
-        function update(now) {
-          const elapsed = now - start;
-          const progress = Math.min(elapsed / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
-          const current = Math.floor(eased * target);
-          el.textContent = prefix + current.toLocaleString('pt-BR') + suffix;
-
-          if (progress < 1) {
-            requestAnimationFrame(update);
-          }
-        }
-
-        requestAnimationFrame(update);
-        observer.unobserve(el);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  counters.forEach(el => observer.observe(el));
+/* ---- Grupo gratuito: só aparece com link configurado ---- */
+function initFreeGroup() {
+  const section = document.getElementById('grupo');
+  if (section && CONFIG.GRUPO_GRATUITO_URL) section.hidden = false;
 }
 
-/* ---- Mentor selection modal ---- */
-function initMentorModal() {
-  const modal = document.getElementById('mentorModal');
-  const modalClose = document.getElementById('modalClose');
-  const modalPlanName = document.getElementById('modalPlanName');
-  const planButtons = document.querySelectorAll('.plan-btn[data-plan]');
-
-  if (!modal || !planButtons.length) return;
-
-  function openModal(planName) {
-    modalPlanName.textContent = planName;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeModal() {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  // Open modal on plan button click
-  planButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const planName = btn.getAttribute('data-plan');
-      openModal(planName);
-    });
-  });
-
-  // Close modal
-  if (modalClose) {
-    modalClose.addEventListener('click', closeModal);
-  }
-
-  // Close on overlay click
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      closeModal();
-    }
-  });
-
-  // Close on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
-      closeModal();
-    }
-  });
-
-  // Mentor button clicks
-  const mentorBtns = modal.querySelectorAll('.modal-mentor-btn');
-  mentorBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const mentor = btn.getAttribute('data-mentor');
-
-      if (mentor === 'cayan') {
-        closeModal();
-        window.open('https://wa.me/5562999250014?text=Ol%C3%A1%2C%20vi%20seu%20an%C3%BAncio%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Mentoria%20PRISMA', '_blank');
-        return;
-      }
-
-      const plan = modalPlanName.textContent;
-      // TODO: Replace with actual purchase links per mentor/plan
-      console.log(`Selected mentor: ${mentor}, Plan: ${plan}`);
-      alert(`Mentor selecionado: ${btn.querySelector('strong').textContent}\nPlano: ${plan}\n\n(Link de compra será adicionado em breve)`);
-      closeModal();
-    });
-  });
-}
-
-/* ---- Parallax on mouse move (hero) ---- */
-document.addEventListener('mousemove', (e) => {
+/* ---- Botão flutuante no celular ---- */
+function initStickyCta() {
+  const sticky = document.getElementById('stickyCta');
   const hero = document.querySelector('.hero');
-  if (!hero) return;
+  const plans = document.getElementById('planos');
+  if (!sticky || !hero || !plans || !('IntersectionObserver' in window)) return;
 
-  const rect = hero.getBoundingClientRect();
-  if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+  let heroVisible = true;
+  let plansVisible = false;
+  const update = () => sticky.classList.toggle('show', !heroVisible && !plansVisible);
 
-  const x = (e.clientX / window.innerWidth - 0.5) * 2;
-  const y = (e.clientY / window.innerHeight - 0.5) * 2;
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }).observe(hero);
+  new IntersectionObserver(([e]) => { plansVisible = e.isIntersecting; update(); }, { threshold: 0.05 }).observe(plans);
+}
 
-  const glows = hero.querySelectorAll('.hero-glow');
-  glows.forEach((glow, i) => {
-    const speed = (i + 1) * 8;
-    glow.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
-  });
-
-  const rings = hero.querySelectorAll('.hero-logo-ring');
-  rings.forEach((ring, i) => {
-    const speed = (i + 1) * 3;
-    ring.style.transform = `translate(${x * speed}px, ${y * speed}px) rotate(${ring.style.transform ? '' : '0deg'})`;
-  });
-});
+/* ---- Animação de entrada ---- */
+function initReveal() {
+  if (!('IntersectionObserver' in window)) return;
+  const items = document.querySelectorAll('.section h2, .section .grid-2, .section .grid-3, .section .grid-4, .section .split, .plan-coletiva, .risk, .faq');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -60px 0px', threshold: 0.08 });
+  items.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+}
