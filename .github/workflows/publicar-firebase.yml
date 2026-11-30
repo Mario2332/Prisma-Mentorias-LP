@@ -1,0 +1,22 @@
+name: Publicar LP no Firebase
+
+# Publica a pasta public/ no Firebase Hosting a cada atualização do ramo main.
+# Também dá para rodar à mão na aba Actions (botão "Run workflow").
+# Precisa do segredo FIREBASE_SERVICE_ACCOUNT (o JSON inteiro da chave da conta de serviço).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: prisma-mentoria-lp
+          channelId: live
