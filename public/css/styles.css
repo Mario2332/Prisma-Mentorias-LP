@@ -475,3 +475,10 @@ strong { font-weight: 600; }
   .analysis-cards { grid-template-columns: 1fr; }
   .analysis-shot { margin-left: -4px; margin-right: -4px; }
 }
+
+/* ====== MENTORIA: FOTO DOS DOIS MENTORES ====== */
+.hero-photo { aspect-ratio: 1 / 1; max-width: 480px; object-position: center; }
+.hero-photo ~ .hero-float { width: 42%; left: -24px; bottom: -18px; }
+@media (max-width: 860px) {
+  .hero-photo ~ .hero-float { width: 40%; left: -10px; bottom: -12px; }
+}
