@@ -460,3 +460,18 @@ strong { font-weight: 600; }
 @media (max-width: 860px) {
   .upsell { flex-direction: column; align-items: flex-start; }
 }
+
+/* ====== BANCO: ANÁLISE DE PROVA ====== */
+.analysis-head { max-width: 760px; }
+.analysis-head .lead { color: rgba(255,255,255,.78); }
+.analysis-shot { margin-top: 32px; border-radius: 16px; }
+.analysis-shot img { width: 100%; display: block; }
+.analysis-shot figcaption { background: var(--navy-700); color: rgba(255,255,255,.72); }
+.analysis-cards { margin-top: 28px; }
+.analysis-cards .card { position: relative; padding-left: 64px; min-width: 0; }
+.an-num { position: absolute; left: 20px; top: 20px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: .95rem; color: var(--navy-900, #0E1530); background: var(--blue-light); }
+.center-cta { display: flex; justify-content: center; margin-top: 28px; }
+@media (max-width: 760px) {
+  .analysis-cards { grid-template-columns: 1fr; }
+  .analysis-shot { margin-left: -4px; margin-right: -4px; }
+}
