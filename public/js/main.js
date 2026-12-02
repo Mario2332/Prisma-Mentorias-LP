@@ -5,7 +5,7 @@
 /* ---- CONFIGURAÇÃO: troque aqui os links ----
    COLETIVA_CHECKOUT_URL: link de pagamento do Asaas da Mentoria Coletiva.
      Enquanto estiver vazio, o botão da coletiva abre o WhatsApp com a mensagem da coletiva.
-   CRONOGRAMA_CHECKOUT_URL, BANCO_CHECKOUT_URL, MAT2X_CHECKOUT_URL: links de pagamento do Asaas
+   CRONOGRAMA_CHECKOUT_URL, BANCO_CHECKOUT_URL, MAT2X_CHECKOUT_URL: links de pagamento (Asaas ou Kiwify)
      de cada produto da vitrine. Vazio = o botão abre o WhatsApp com o nome do produto.
    WHATSAPP_NUMERO: número que recebe os interessados nos planos individuais (só dígitos, com 55 e DDD).
    GRUPO_GRATUITO_URL: convite do grupo gratuito no WhatsApp. Vazio = a seção do grupo fica escondida.
@@ -14,7 +14,7 @@
 const CONFIG = {
   COLETIVA_CHECKOUT_URL: '',
   CRONOGRAMA_CHECKOUT_URL: '',
-  BANCO_CHECKOUT_URL: '',
+  BANCO_CHECKOUT_URL: 'https://pay.kiwify.com.br/UQK5up1',
   MAT2X_CHECKOUT_URL: '',
   WHATSAPP_NUMERO: '5562999250014',
   GRUPO_GRATUITO_URL: '',
