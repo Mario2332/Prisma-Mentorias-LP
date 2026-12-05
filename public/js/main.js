@@ -10,6 +10,8 @@
    WHATSAPP_NUMERO: número que recebe os interessados nos planos individuais (só dígitos, com 55 e DDD).
    GRUPO_GRATUITO_URL: convite do grupo gratuito no WhatsApp. Vazio = a seção do grupo fica escondida.
    META_PIXEL_ID: ID do Pixel da Meta. Vazio = nenhum pixel é carregado.
+   FORM_ENDPOINT: URL do App da Web do Google Apps Script que grava as aplicações numa planilha
+     (código e passo a passo em apps-script/aplicacoes.gs). Vazio = a aplicação só abre o WhatsApp no fim.
 */
 const CONFIG = {
   COLETIVA_CHECKOUT_URL: '',
@@ -18,7 +20,8 @@ const CONFIG = {
   MAT2X_CHECKOUT_URL: '',
   WHATSAPP_NUMERO: '5562999250014',
   GRUPO_GRATUITO_URL: '',
-  META_PIXEL_ID: ''
+  META_PIXEL_ID: '',
+  FORM_ENDPOINT: ''
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -28,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFreeGroup();
   initStickyCta();
   initParentsMessage();
+  initApplyForm();
   initReveal();
 });
 
@@ -181,4 +185,110 @@ function initReveal() {
     });
   }, { rootMargin: '0px 0px -60px 0px', threshold: 0.08 });
   items.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+}
+
+/* ---- Formulário de aplicação (mentoria individual) ----
+   Envia a etapa 1 assim que a pessoa clica em Continuar, para não perder o contato de quem desiste no meio.
+   As etapas seguintes atualizam a mesma linha da planilha, pelo id da aplicação. */
+function initApplyForm() {
+  const form = document.getElementById('applyForm');
+  if (!form) return;
+  const steps = Array.from(form.querySelectorAll('.apply-step'));
+  const dots = Array.from(form.querySelectorAll('.apply-progress span'));
+  const errorBox = document.getElementById('applyError');
+  const done = document.getElementById('applyDone');
+  let current = 0;
+  let id = '';
+  try { id = sessionStorage.getItem('prismaApplyId') || ''; } catch (e) {}
+  if (!id) {
+    id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    try { sessionStorage.setItem('prismaApplyId', id); } catch (e) {}
+  }
+  const params = new URLSearchParams(location.search);
+
+  const whats = form.querySelector('[name="whatsapp"]');
+  whats.addEventListener('input', () => {
+    let d = whats.value.replace(/\D/g, '').slice(0, 11);
+    if (d.length > 6) whats.value = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+    else if (d.length > 2) whats.value = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    else whats.value = d;
+  });
+
+  document.querySelectorAll('[data-apply-plan]').forEach(a => a.addEventListener('click', () => {
+    form.querySelector('[name="plano"]').value = a.getAttribute('data-apply-plan');
+  }));
+
+  function showError(msg) {
+    errorBox.textContent = msg || '';
+    errorBox.hidden = !msg;
+  }
+
+  function validStep(i) {
+    const fields = Array.from(steps[i].querySelectorAll('input[required], select[required]'));
+    for (const f of fields) {
+      f.classList.remove('invalid');
+      let ok = f.value.trim() !== '';
+      if (ok && f.name === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.value.trim());
+      if (ok && f.name === 'whatsapp') ok = f.value.replace(/\D/g, '').length >= 10;
+      if (!ok) {
+        f.classList.add('invalid');
+        f.focus();
+        showError(f.name === 'email' ? 'Confira o e-mail.' : f.name === 'whatsapp' ? 'Confira o WhatsApp com DDD.' : 'Preencha os campos para continuar.');
+        return false;
+      }
+    }
+    showError('');
+    return true;
+  }
+
+  function data(stepNumber) {
+    const fd = new FormData(form);
+    const out = { id: id, etapa: String(stepNumber), pagina: location.pathname };
+    ['nome', 'whatsapp', 'email', 'quem', 'curso', 'universidades', 'momento', 'fez_enem', 'media', 'horas', 'plano', 'horario']
+      .forEach(k => { out[k] = (fd.get(k) || '').toString().trim(); });
+    out.dificuldades = fd.getAll('dificuldades').join(', ');
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(k => { out[k] = params.get(k) || ''; });
+    return out;
+  }
+
+  function send(stepNumber) {
+    if (!CONFIG.FORM_ENDPOINT) return;
+    try {
+      fetch(CONFIG.FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data(stepNumber)) });
+    } catch (e) {}
+  }
+
+  function go(i) {
+    steps.forEach((s, n) => { s.hidden = n !== i; });
+    dots.forEach((d, n) => d.classList.toggle('on', n <= i));
+    current = i;
+    const first = steps[i].querySelector('input:not([type=radio]):not([type=checkbox]), select');
+    if (first && i > 0) first.focus({ preventScroll: true });
+    const card = document.getElementById('applyCard');
+    if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  form.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
+    if (!validStep(current)) return;
+    send(current + 1);
+    if (current === 0) track('Lead', { content_name: 'Aplicação Mentoria Individual' });
+    go(current + 1);
+  }));
+  form.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { showError(''); go(current - 1); }));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!validStep(current)) return;
+    send(steps.length);
+    track('CompleteRegistration', { content_name: 'Aplicação Mentoria Individual' });
+    const d = data(steps.length);
+    const msg = 'Olá! Acabei de fazer a aplicação para a Mentoria PRISMA 2027.\n' +
+      'Nome: ' + d.nome + '\nCurso: ' + d.curso + (d.universidades ? ' (' + d.universidades + ')' : '') +
+      '\nMomento: ' + d.momento + '\nPlano de interesse: ' + d.plano + '\nMelhor horário: ' + d.horario;
+    document.getElementById('applyWhats').setAttribute('href', whatsappUrl(msg));
+    document.getElementById('applyName').textContent = d.nome ? ', ' + d.nome.split(' ')[0] : '';
+    form.hidden = true;
+    done.hidden = false;
+    try { sessionStorage.removeItem('prismaApplyId'); } catch (e) {}
+  });
 }

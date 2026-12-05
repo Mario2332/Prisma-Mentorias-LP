@@ -482,3 +482,49 @@ strong { font-weight: 600; }
 @media (max-width: 860px) {
   .hero-photo ~ .hero-float { width: 40%; left: -10px; bottom: -12px; }
 }
+
+/* ====== MENTORIA: FORMULÁRIO DE APLICAÇÃO ====== */
+.apply-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: start; }
+.apply-text h2 { color: var(--white); }
+.apply-text .lead { color: rgba(255,255,255,.78); }
+.apply-points { list-style: none; padding: 0; margin: 1.6rem 0; display: grid; gap: 14px; }
+.apply-points li { display: flex; gap: 14px; align-items: flex-start; color: rgba(255,255,255,.85); }
+.apply-points strong { flex: 0 0 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-light); color: var(--navy-900); font-family: var(--font-display); }
+.apply-alt { color: rgba(255,255,255,.65); }
+.apply-alt a { color: var(--blue-light); text-decoration: underline; text-underline-offset: 3px; }
+.apply-card { background: var(--white); border-radius: 20px; padding: 28px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.7); min-width: 0; scroll-margin-top: 90px; }
+.apply-progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 18px; }
+.apply-progress span { height: 5px; border-radius: 99px; background: var(--line); }
+.apply-progress span.on { background: var(--coral); }
+.apply-step { border: 0; padding: 0; margin: 0; display: grid; gap: 14px; min-width: 0; }
+.apply-step legend { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; padding: 0; }
+.step-count { display: block; font-family: Inter, system-ui, sans-serif; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field > span { font-size: .9rem; font-weight: 600; color: var(--ink); }
+.field em { font-style: normal; font-weight: 400; color: var(--muted); }
+.field input[type=text], .field input[type=tel], .field input[type=email], .field select { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg-light); border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; min-width: 0; }
+.field input:focus, .field select:focus { outline: none; border-color: var(--blue); background: var(--white); box-shadow: 0 0 0 3px rgba(37,99,184,.15); }
+.field .invalid { border-color: var(--red-strong); }
+.field-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { position: relative; cursor: pointer; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg-light); font-size: .92rem; color: var(--text); transition: all .15s ease; }
+.chips input:checked + span { border-color: var(--navy-700); background: var(--navy-700); color: var(--white); }
+.chips input:focus-visible + span { box-shadow: 0 0 0 3px rgba(37,99,184,.3); }
+.step-nav { display: grid; grid-template-columns: auto 1fr; gap: 10px; margin-top: 4px; }
+.consent { font-size: .8rem; color: var(--muted); margin: 0; }
+.form-error { color: var(--red-strong); font-size: .9rem; font-weight: 600; margin: 12px 0 0; }
+.apply-done { text-align: center; display: grid; gap: 12px; justify-items: center; padding: 18px 0; }
+.apply-done h3 { font-size: 1.5rem; }
+.apply-done p { color: var(--text); }
+.done-icon { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #E6F6EE; color: #128A4E; font-size: 1.6rem; font-weight: 700; }
+@media (max-width: 900px) {
+  .apply-grid { grid-template-columns: 1fr; gap: 28px; }
+  .apply-points { margin: 1.2rem 0; }
+}
+@media (max-width: 560px) {
+  .apply-card { padding: 22px 18px; }
+  .field-row { grid-template-columns: 1fr; }
+  .step-nav .btn { padding-left: 16px; padding-right: 16px; }
+}

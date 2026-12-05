@@ -33,7 +33,7 @@
         <a href="#planos">Planos</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
-      <a href="#planos" class="btn btn-primary btn-sm nav-cta">Quero minha vaga</a>
+      <a href="#aplicacao" class="btn btn-primary btn-sm nav-cta">Fazer aplicação</a>
       <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -50,8 +50,8 @@
           <h1>Você estuda.<br><span class="coral">Nós cuidamos da estratégia.</span></h1>
           <p class="lead">Sua preparação para o ENEM 2027 com planejamento individualizado, acompanhamento próximo e decisões orientadas por resultados.</p>
           <div class="hero-ctas">
-            <a href="#planos" class="btn btn-primary">Ver planos e valores</a>
-            <a href="#" class="btn btn-ghost" data-cta="individual" data-plan="Conversa inicial">Falar com um mentor</a>
+            <a href="#aplicacao" class="btn btn-primary">Fazer minha aplicação</a>
+            <a href="#planos" class="btn btn-ghost">Ver planos e valores</a>
           </div>
           <ul class="hero-proof">
             <li><strong>829,5</strong><span>média do Mário no ENEM</span></li>
@@ -62,6 +62,118 @@
         <div class="hero-visual">
           <img class="hero-photo" src="img/mentores-hero.jpg" alt="Mário Machado e Cayan Xavier, mentores da Mentoria PRISMA, Medicina UFG" width="1080" height="1080" fetchpriority="high">
           <img class="hero-float" src="img/cronograma-dia.jpg" alt="Planejamento do dia na plataforma PRISMA" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== APLICAÇÃO (formulário em 3 etapas; o destino das respostas fica em js/main.js) ====== -->
+    <section class="section dark-2 apply" id="aplicacao">
+      <div class="container apply-grid">
+        <div class="apply-text">
+          <span class="eyebrow coral">Mentoria Individual · ENEM 2027</span>
+          <h2>Faça sua aplicação.</h2>
+          <p class="lead">Leva um minuto e não tem compromisso. Depois, um mentor te chama no WhatsApp para marcar uma conversa, entender o seu momento e indicar o plano certo para você.</p>
+          <ul class="apply-points">
+            <li><strong>1</strong><span>Você preenche seus dados e conta um pouco da sua preparação.</span></li>
+            <li><strong>2</strong><span>Um mentor te chama no WhatsApp para marcar a conversa.</span></li>
+            <li><strong>3</strong><span>Na conversa, vocês definem o plano e o início do acompanhamento.</span></li>
+          </ul>
+          <p class="small apply-alt">Prefere a mentoria em grupo? A <a href="#planos">coletiva</a> é contratada direto, sem conversa.</p>
+        </div>
+
+        <div class="apply-card" id="applyCard">
+          <form id="applyForm" novalidate>
+            <div class="apply-progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+
+            <fieldset class="apply-step" data-step="1">
+              <legend><span class="step-count">Etapa 1 de 3</span>Seu contato</legend>
+              <label class="field"><span>Nome completo</span><input type="text" name="nome" autocomplete="name" required></label>
+              <label class="field"><span>WhatsApp com DDD</span><input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(62) 99999-9999" required></label>
+              <label class="field"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+              <div class="field"><span>Quem está preenchendo?</span>
+                <div class="chips">
+                  <label><input type="radio" name="quem" value="Estudante" checked><span>Sou o estudante</span></label>
+                  <label><input type="radio" name="quem" value="Responsável"><span>Sou pai, mãe ou responsável</span></label>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" data-next>Continuar →</button>
+              <p class="consent">Ao continuar, você concorda em receber contato da Prisma por WhatsApp, ligação e e-mail sobre a sua aplicação.</p>
+            </fieldset>
+
+            <fieldset class="apply-step" data-step="2" hidden>
+              <legend><span class="step-count">Etapa 2 de 3</span>Seu objetivo</legend>
+              <label class="field"><span>Curso que você quer</span><input type="text" name="curso" placeholder="Ex.: Medicina" required></label>
+              <label class="field"><span>Universidades ou vestibulares que você mira <em>(opcional)</em></span><input type="text" name="universidades" placeholder="Ex.: UFG, UnB, ENEM/SISU"></label>
+              <label class="field"><span>Em que momento você está?</span>
+                <select name="momento" required>
+                  <option value="">Escolha</option>
+                  <option>3º ano do Ensino Médio</option>
+                  <option>Já terminei o Ensino Médio</option>
+                  <option>1º ou 2º ano do Ensino Médio</option>
+                </select>
+              </label>
+              <div class="field-row">
+                <label class="field"><span>Já fez o ENEM?</span>
+                  <select name="fez_enem" required>
+                    <option value="">Escolha</option>
+                    <option>Ainda não</option>
+                    <option>Sim, uma vez</option>
+                    <option>Sim, mais de uma vez</option>
+                  </select>
+                </label>
+                <label class="field"><span>Última média <em>(opcional)</em></span><input type="text" name="media" inputmode="decimal" placeholder="Ex.: 720"></label>
+              </div>
+              <div class="step-nav"><button type="button" class="btn btn-outline" data-back>Voltar</button><button type="button" class="btn btn-primary" data-next>Continuar →</button></div>
+            </fieldset>
+
+            <fieldset class="apply-step" data-step="3" hidden>
+              <legend><span class="step-count">Etapa 3 de 3</span>Sua rotina</legend>
+              <label class="field"><span>Quantas horas você estuda por dia?</span>
+                <select name="horas" required>
+                  <option value="">Escolha</option>
+                  <option>Menos de 2 horas</option>
+                  <option>De 2 a 4 horas</option>
+                  <option>De 4 a 6 horas</option>
+                  <option>Mais de 6 horas</option>
+                </select>
+              </label>
+              <div class="field"><span>Onde você mais trava hoje? <em>(marque quantas quiser)</em></span>
+                <div class="chips">
+                  <label><input type="checkbox" name="dificuldades" value="Saber o que estudar"><span>Saber o que estudar</span></label>
+                  <label><input type="checkbox" name="dificuldades" value="Manter a constância"><span>Manter a constância</span></label>
+                  <label><input type="checkbox" name="dificuldades" value="Matemática e exatas"><span>Matemática e exatas</span></label>
+                  <label><input type="checkbox" name="dificuldades" value="Redação"><span>Redação</span></label>
+                  <label><input type="checkbox" name="dificuldades" value="Revisar e não esquecer"><span>Revisar e não esquecer</span></label>
+                  <label><input type="checkbox" name="dificuldades" value="Tempo e ansiedade na prova"><span>Tempo e ansiedade na prova</span></label>
+                </div>
+              </div>
+              <label class="field"><span>Plano de interesse</span>
+                <select name="plano" required>
+                  <option value="">Escolha</option>
+                  <option>Individual Mensal</option>
+                  <option>Individual Quinzenal</option>
+                  <option>Individual Semanal</option>
+                  <option>Ainda não sei, quero ajuda para escolher</option>
+                </select>
+              </label>
+              <div class="field"><span>Melhor horário para te chamarmos</span>
+                <div class="chips">
+                  <label><input type="radio" name="horario" value="Manhã" checked><span>Manhã</span></label>
+                  <label><input type="radio" name="horario" value="Tarde"><span>Tarde</span></label>
+                  <label><input type="radio" name="horario" value="Noite"><span>Noite</span></label>
+                </div>
+              </div>
+              <div class="step-nav"><button type="button" class="btn btn-outline" data-back>Voltar</button><button type="submit" class="btn btn-primary">Enviar aplicação</button></div>
+            </fieldset>
+            <p class="form-error" id="applyError" role="alert" hidden></p>
+          </form>
+
+          <div class="apply-done" id="applyDone" hidden>
+            <span class="done-icon" aria-hidden="true">✓</span>
+            <h3>Aplicação recebida<span id="applyName"></span>.</h3>
+            <p>Um mentor vai te chamar no WhatsApp para marcar a conversa. Se preferir adiantar, fale com a gente agora.</p>
+            <a href="#" class="btn btn-primary btn-block" id="applyWhats" target="_blank" rel="noopener">Falar agora no WhatsApp</a>
+          </div>
         </div>
       </div>
     </section>
@@ -387,7 +499,7 @@
             </ul>
             <div class="plan-price"><span class="small">12x de</span><div class="price"><span>R$</span>249,70</div><span class="small">ou R$ 2.497 à vista</span></div>
             <span class="seats">6 vagas restantes</span>
-            <a href="#" class="btn btn-outline btn-block" data-cta="individual" data-plan="Individual Mensal">Quero este plano</a>
+            <a href="#aplicacao" class="btn btn-outline btn-block" data-apply-plan="Individual Mensal">Fazer minha aplicação</a>
           </article>
           <article class="plan">
             <h4>Quinzenal</h4>
@@ -397,7 +509,7 @@
             </ul>
             <div class="plan-price"><span class="small">12x de</span><div class="price"><span>R$</span>399,70</div><span class="small">ou R$ 3.997 à vista</span></div>
             <span class="seats">3 vagas restantes</span>
-            <a href="#" class="btn btn-outline btn-block" data-cta="individual" data-plan="Individual Quinzenal">Quero este plano</a>
+            <a href="#aplicacao" class="btn btn-outline btn-block" data-apply-plan="Individual Quinzenal">Fazer minha aplicação</a>
           </article>
           <article class="plan plan-featured">
             <div class="plan-head"><h4>Semanal</h4><span class="badge">Mais completo</span></div>
@@ -409,10 +521,10 @@
             </ul>
             <div class="plan-price"><span class="small">12x de</span><div class="price"><span>R$</span>599,70</div><span class="small">ou R$ 5.997 à vista</span></div>
             <span class="seats">2 vagas restantes</span>
-            <a href="#" class="btn btn-primary btn-block" data-cta="individual" data-plan="Individual Semanal">Quero este plano</a>
+            <a href="#aplicacao" class="btn btn-primary btn-block" data-apply-plan="Individual Semanal">Fazer minha aplicação</a>
           </article>
         </div>
-        <p class="fine">Até 12x no cartão ou pagamento mensal recorrente, sem comprometer o limite total do cartão. Nos planos individuais, você conversa com um mentor antes de fechar, para confirmar o plano certo para você.</p>
+        <p class="fine">Até 12x no cartão ou pagamento mensal recorrente, sem comprometer o limite total do cartão. Nos planos individuais, você faz a aplicação e conversa com um mentor antes de fechar, para confirmar o plano certo para você.</p>
       </div>
     </section>
 
@@ -455,6 +567,14 @@
             <p>Os planos individuais podem ser pagos em até 12x no cartão ou em pagamento mensal recorrente, que não compromete o limite total do cartão. A coletiva é contratada direto pelo botão da página.</p>
           </details>
           <details>
+            <summary>O que acontece depois que eu envio a aplicação?</summary>
+            <p>Um mentor te chama no WhatsApp para marcar uma conversa. Nela, ele entende o seu momento e indica o plano certo. A aplicação não tem compromisso.</p>
+          </details>
+          <details>
+            <summary>Sou pai ou mãe. Posso fazer a aplicação?</summary>
+            <p>Pode. No formulário, marque que você é o responsável. No plano semanal, os responsáveis têm uma área própria com relatórios semanais e uma chamada por mês com o mentor.</p>
+          </details>
+          <details>
             <summary>Quem vai me acompanhar?</summary>
             <p>Os mentores Mário Machado e Cayan Xavier, ambos de Medicina na UFG.</p>
           </details>
@@ -470,7 +590,8 @@
           <h2>Em 2027, você não precisa enfrentar sua preparação sozinho.</h2>
           <p class="lead">Você se dedica aos estudos. Nós acompanhamos sua evolução e cuidamos da estratégia.</p>
           <div class="hero-ctas">
-            <a href="#planos" class="btn btn-primary">Vamos construir sua aprovação juntos?</a>
+            <a href="#aplicacao" class="btn btn-primary">Fazer minha aplicação</a>
+            <a href="#planos" class="btn btn-ghost">Ver planos e valores</a>
           </div>
         </div>
         <img class="final-photo" src="img/mario.jpg" alt="Mário Machado" loading="lazy">
@@ -486,7 +607,7 @@
   </footer>
 
   <!-- Botão flutuante no celular -->
-  <a href="#planos" class="sticky-cta" id="stickyCta" data-watch="planos">Ver planos · coletiva por R$ 297</a>
+  <a href="#aplicacao" class="sticky-cta" id="stickyCta" data-watch="aplicacao">Fazer minha aplicação</a>
 
   <script src="js/main.js"></script>
 </body>
