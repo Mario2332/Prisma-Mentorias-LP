@@ -528,3 +528,28 @@ strong { font-weight: 600; }
   .field-row { grid-template-columns: 1fr; }
   .step-nav .btn { padding-left: 16px; padding-right: 16px; }
 }
+
+/* ====== MENTORIA: GRADE DE DÚVIDAS, LINHA DO TEMPO, PLANOS COMPLETOS ====== */
+[hidden] { display: none !important; }
+.obj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.obj { background: var(--bg-light); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.obj-q { font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; color: var(--ink); margin: 0; }
+.obj-tag { align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.obj p:last-child { margin: 0; color: var(--text); font-size: .96rem; }
+.timeline-sec h2 { color: var(--white); }
+.timeline { list-style: none; padding: 0; margin: 2rem 0 0; position: relative; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: rgba(107,178,240,.35); }
+.timeline li { position: relative; padding: 0 0 26px 36px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ''; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--navy-900); border: 3px solid var(--blue-light); }
+.timeline li:nth-child(3)::before { border-color: var(--coral); background: var(--coral); }
+.tl-when { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--white); margin-bottom: 4px; }
+.timeline p { margin: 0; color: rgba(255,255,255,.75); }
+.plan-sub { margin: -6px 0 0; color: var(--muted); font-size: .95rem; }
+.plan-featured .plan-sub { color: var(--muted-d); }
+.plan .plan-list { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; }
+.plan-featured .plan-list { border-top-color: rgba(255,255,255,.14); }
+.plan-list strong { color: var(--ink); }
+.plan-featured .plan-list strong { color: var(--white); }
+@media (max-width: 1000px) { .obj-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .obj-grid { grid-template-columns: 1fr; } }
