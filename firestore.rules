@@ -11,7 +11,8 @@ service cloud.firestore {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email in [
-          // 'seu-email@gmail.com'
+          'mariomachadomm2003@gmail.com',
+          'mentoriaenemmario@gmail.com'
         ];
     }
 

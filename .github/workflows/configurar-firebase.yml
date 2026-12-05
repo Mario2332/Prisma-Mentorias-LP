@@ -1,0 +1,33 @@
+name: Configurar Firebase (uma vez)
+
+# Cria o banco Firestore (São Paulo) e registra o app Web do projeto, se ainda não existirem.
+# Roda só à mão, na aba Actions.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  configurar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Criar banco e app Web
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          FB="npx --yes firebase-tools@13.29.1 --project prisma-mentoria-lp --non-interactive"
+          echo "== Bancos Firestore existentes"
+          $FB firestore:databases:list || true
+          echo "== Criando banco (default) em southamerica-east1"
+          $FB firestore:databases:create "(default)" --location southamerica-east1 || echo "banco: não criado (pode já existir ou faltar permissão)"
+          echo "== Apps Web existentes"
+          $FB apps:list WEB || true
+          if ! $FB apps:list WEB 2>/dev/null | grep -q "LP Prisma"; then
+            $FB apps:create WEB "LP Prisma" || echo "app web: não criado (falta permissão?)"
+          fi
+          $FB apps:list WEB || true
+          rm -f "$RUNNER_TEMP/sa.json"
