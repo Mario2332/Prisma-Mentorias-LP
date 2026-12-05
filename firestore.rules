@@ -1,0 +1,64 @@
+rules_version = '2';
+
+// Regras do banco de dados da LP da Prisma.
+// - Qualquer visitante pode CRIAR e COMPLETAR a própria aplicação (formulário da /mentoria), mas não pode ler nada.
+// - Só as contas Google da lista GESTORES leem e apagam as aplicações (página /gestor).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Contas Google que podem abrir a /gestor. Para incluir alguém, acrescente o e-mail aqui.
+    function gestor() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          // 'seu-email@gmail.com'
+        ];
+    }
+
+    function texto(d, k, max) {
+      return !(k in d) || (d[k] is string && d[k].size() <= max);
+    }
+
+    function valida(d, id) {
+      return d.keys().hasOnly(['id', 'nome', 'whatsapp', 'email', 'quem', 'curso', 'universidades', 'momento', 'fez_enem', 'media', 'horas', 'dificuldades', 'plano', 'horario', 'pagina', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'etapa', 'completa', 'criadoEm', 'atualizadoEm'])
+        && d.id == id && id.size() >= 10 && id.size() <= 40
+        && d.nome is string && d.nome.size() > 0
+        && d.whatsapp is string && d.whatsapp.size() >= 10
+        && d.etapa is int && d.etapa >= 1 && d.etapa <= 3
+        && d.completa is bool
+        && d.atualizadoEm == request.time
+        && texto(d, 'id', 40)
+        && texto(d, 'nome', 120)
+        && texto(d, 'whatsapp', 30)
+        && texto(d, 'email', 160)
+        && texto(d, 'quem', 40)
+        && texto(d, 'curso', 120)
+        && texto(d, 'universidades', 200)
+        && texto(d, 'momento', 80)
+        && texto(d, 'fez_enem', 60)
+        && texto(d, 'media', 20)
+        && texto(d, 'horas', 60)
+        && texto(d, 'dificuldades', 300)
+        && texto(d, 'plano', 80)
+        && texto(d, 'horario', 20)
+        && texto(d, 'pagina', 80)
+        && texto(d, 'utm_source', 120)
+        && texto(d, 'utm_medium', 120)
+        && texto(d, 'utm_campaign', 160)
+        && texto(d, 'utm_content', 160);
+    }
+
+    match /aplicacoes/{id} {
+      allow read, delete: if gestor();
+      allow create: if valida(request.resource.data, id)
+        && request.resource.data.criadoEm == request.time;
+      allow update: if valida(request.resource.data, id)
+        && request.resource.data.criadoEm == resource.data.criadoEm
+        && request.resource.data.etapa >= resource.data.etapa;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

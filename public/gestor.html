@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gestor · Aplicações Prisma</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body { background: var(--bg-light); color: var(--text); }
+    .g-top { background: var(--navy-800); padding: 14px 0; }
+    .g-top .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .g-top img { height: 34px; width: auto; }
+    .g-user { display: flex; align-items: center; gap: 12px; color: var(--muted-d); font-size: .9rem; min-width: 0; }
+    .g-user span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .g-user button { background: none; border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; }
+    .g-main { padding: 32px 0 64px; }
+    .g-main h1 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .3rem; }
+    .g-sub { color: var(--muted); margin-bottom: 24px; }
+    .g-login { max-width: 440px; margin: 40px auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; text-align: center; box-shadow: var(--shadow); }
+    .g-login p { color: var(--muted); margin: 10px 0 22px; }
+    .g-msg { background: #FFF4E5; border: 1px solid #F5C98B; color: #7A4A06; border-radius: 12px; padding: 14px 16px; margin: 0 0 20px; }
+    .g-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .g-stat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .g-stat strong { display: block; font-family: var(--font-display); font-size: 1.8rem; color: var(--ink); line-height: 1.1; }
+    .g-stat span { font-size: .85rem; color: var(--muted); }
+    .g-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .g-seg { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+    .g-seg button { border: 0; background: none; padding: 8px 14px; border-radius: 999px; font: inherit; font-size: .9rem; color: var(--text); cursor: pointer; }
+    .g-seg button.on { background: var(--navy-700); color: #fff; }
+    .g-search { flex: 1 1 220px; min-width: 0; font: inherit; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; background: #fff; }
+    .g-bar .btn { padding: 10px 18px; font-size: .92rem; }
+    .g-table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+    table.g-table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+    .g-table th { text-align: left; font-weight: 600; color: var(--ink); background: #F8F9FC; position: sticky; top: 0; }
+    .g-table th, .g-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+    .g-table td.wrap { white-space: normal; min-width: 180px; }
+    .g-table a { color: var(--blue); }
+    .g-badge { display: inline-block; font-size: .76rem; font-weight: 700; border-radius: 999px; padding: 3px 9px; }
+    .g-badge.ok { background: #E6F6EE; color: #128A4E; }
+    .g-badge.part { background: #FFF1E0; color: #A35A00; }
+    .g-empty { padding: 28px; text-align: center; color: var(--muted); }
+    @media (max-width: 640px) { .g-stats { grid-template-columns: 1fr 1fr 1fr; } .g-stat { padding: 12px; } .g-stat strong { font-size: 1.4rem; } }
+  </style>
+</head>
+<body>
+  <header class="g-top">
+    <div class="container">
+      <img src="img/logo-prisma.png" alt="Prisma Mentoria" width="146" height="46">
+      <div class="g-user" id="gUser" hidden><span id="gEmail"></span><button type="button" id="gLogout">Sair</button></div>
+    </div>
+  </header>
+
+  <main class="g-main container">
+    <div id="gConfig" class="g-msg" hidden></div>
+
+    <section id="gLogin" class="g-login" hidden>
+      <h1>Área do gestor</h1>
+      <p>Entre com a conta Google autorizada para ver as aplicações da mentoria.</p>
+      <button type="button" class="btn btn-primary btn-block" id="gSignin">Entrar com Google</button>
+    </section>
+
+    <section id="gApp" hidden>
+      <h1>Aplicações da mentoria</h1>
+      <p class="g-sub">Respostas do formulário da página /mentoria, das mais recentes para as mais antigas. Atualiza sozinho.</p>
+      <div id="gDenied" class="g-msg" hidden></div>
+      <div class="g-stats">
+        <div class="g-stat"><strong id="sTotal">0</strong><span>aplicações</span></div>
+        <div class="g-stat"><strong id="sDone">0</strong><span>completas</span></div>
+        <div class="g-stat"><strong id="sPart">0</strong><span>só contato ou incompletas</span></div>
+      </div>
+      <div class="g-bar">
+        <div class="g-seg" role="group" aria-label="Filtrar">
+          <button type="button" data-f="todas" class="on">Todas</button>
+          <button type="button" data-f="completas">Só completas</button>
+          <button type="button" data-f="incompletas">Incompletas</button>
+        </div>
+        <input class="g-search" id="gSearch" type="search" placeholder="Buscar por nome, e-mail, curso…">
+        <button type="button" class="btn btn-primary" id="gExport">Exportar Excel</button>
+      </div>
+      <div class="g-table-wrap">
+        <table class="g-table">
+          <thead><tr>
+            <th>Data e hora</th><th>Status</th><th>Nome</th><th>WhatsApp</th><th>E-mail</th><th>Quem preencheu</th>
+            <th>Curso</th><th>Universidades</th><th>Momento</th><th>Já fez o ENEM</th><th>Última média</th>
+            <th>Horas por dia</th><th>Dificuldades</th><th>Plano</th><th>Melhor horário</th><th>Origem</th>
+          </tr></thead>
+          <tbody id="gRows"></tbody>
+        </table>
+        <div class="g-empty" id="gEmpty" hidden>Nenhuma aplicação neste filtro.</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/gestor.js"></script>
+</body>
+</html>

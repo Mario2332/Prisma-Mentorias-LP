@@ -1,6 +1,8 @@
 name: Publicar LP no Firebase
 
-# Publica a pasta public/ no Firebase Hosting a cada atualização do ramo main.
+# A cada atualização do ramo main:
+# - publica a pasta public/ no Firebase Hosting;
+# - publica as regras do banco de dados (firestore.rules), que protegem as aplicações do formulário.
 # Também dá para rodar à mão na aba Actions (botão "Run workflow").
 # Precisa do segredo FIREBASE_SERVICE_ACCOUNT (o JSON inteiro da chave da conta de serviço).
 
@@ -20,3 +22,19 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: prisma-mentoria-lp
           channelId: live
+
+  regras-do-banco:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Publicar regras do Firestore
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          npx --yes firebase-tools@13.29.1 deploy --only firestore:rules --project prisma-mentoria-lp --non-interactive
+          rm -f "$RUNNER_TEMP/sa.json"

@@ -10,8 +10,7 @@
    WHATSAPP_NUMERO: número que recebe os interessados nos planos individuais (só dígitos, com 55 e DDD).
    GRUPO_GRATUITO_URL: convite do grupo gratuito no WhatsApp. Vazio = a seção do grupo fica escondida.
    META_PIXEL_ID: ID do Pixel da Meta. Vazio = nenhum pixel é carregado.
-   FORM_ENDPOINT: URL do App da Web do Google Apps Script que grava as aplicações numa planilha
-     (código e passo a passo em apps-script/aplicacoes.gs). Vazio = a aplicação só abre o WhatsApp no fim.
+   As aplicações do formulário da /mentoria são gravadas no Firestore (js/leads.js) e aparecem em /gestor.
 */
 const CONFIG = {
   COLETIVA_CHECKOUT_URL: '',
@@ -20,8 +19,7 @@ const CONFIG = {
   MAT2X_CHECKOUT_URL: '',
   WHATSAPP_NUMERO: '5562999250014',
   GRUPO_GRATUITO_URL: '',
-  META_PIXEL_ID: '',
-  FORM_ENDPOINT: ''
+  META_PIXEL_ID: ''
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -188,8 +186,8 @@ function initReveal() {
 }
 
 /* ---- Formulário de aplicação (mentoria individual) ----
-   Envia a etapa 1 assim que a pessoa clica em Continuar, para não perder o contato de quem desiste no meio.
-   As etapas seguintes atualizam a mesma linha da planilha, pelo id da aplicação. */
+   Grava a etapa 1 assim que a pessoa clica em Continuar, para não perder o contato de quem desiste no meio.
+   As etapas seguintes completam o mesmo registro, pelo id da aplicação. As respostas aparecem em /gestor. */
 function initApplyForm() {
   const form = document.getElementById('applyForm');
   if (!form) return;
@@ -251,11 +249,15 @@ function initApplyForm() {
     return out;
   }
 
+  let queue = Promise.resolve();
+  let maxSent = 0;
   function send(stepNumber) {
-    if (!CONFIG.FORM_ENDPOINT) return;
-    try {
-      fetch(CONFIG.FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data(stepNumber)) });
-    } catch (e) {}
+    maxSent = Math.max(maxSent, stepNumber);
+    const payload = data(maxSent);
+    queue = queue
+      .then(() => import('/js/leads.js'))
+      .then(m => m.saveLead(payload))
+      .catch(err => { if (window.console) console.warn('Aplicação não gravada', err); });
   }
 
   function go(i) {
