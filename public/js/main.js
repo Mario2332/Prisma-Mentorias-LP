@@ -33,6 +33,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initParentsMessage();
   initApplyForm();
   initReveal();
+  initProgress();
+  initCounters();
+  initTilt();
 });
 
 /* ---- Meta Pixel (opcional) ---- */
@@ -178,13 +181,97 @@ function initParentsMessage() {
 /* ---- Animação de entrada ---- */
 function initReveal() {
   if (!('IntersectionObserver' in window)) return;
-  const items = document.querySelectorAll('.section h2, .section .grid-2, .section .grid-3, .section .grid-4, .section .split, .plan-coletiva, .risk, .faq, .ladder, .product-wide, .table-wrap');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  // Blocos que entram um por um (cartões de grades e listas)
+  const groups = '.grid-2, .grid-3, .grid-4, .obj-grid, .plans, .pains, .ladder, .testimonials, .approved, .stack, .apply-points';
+  const singles = '.section h2, .section .lead-sm, .section .split > *, .plan-coletiva, .risk, .faq, .product-wide, .table-wrap, .timeline, .timeline li, .apply-card, .analysis-shot, .punch, .center-cta, .upsell, .final-grid > *';
+  const items = new Set();
+  document.querySelectorAll(groups).forEach(g => {
+    Array.from(g.children).forEach((c, i) => { c.style.setProperty('--d', Math.min(i, 6) * 0.08 + 's'); items.add(c); });
+  });
+  document.querySelectorAll(singles).forEach(el => { if (!el.closest('.hero')) items.add(el); });
+  document.querySelectorAll('.timeline li').forEach((li, i) => li.style.setProperty('--d', (0.15 + i * 0.12) + 's'));
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add('visible');
+      io.unobserve(el);
+      // Depois de entrar, o bloco volta ao normal (para o efeito de passar o mouse funcionar)
+      const delay = parseFloat(el.style.getPropertyValue('--d')) || 0;
+      setTimeout(() => {
+        if (el.classList.contains('timeline')) return;
+        el.classList.remove('reveal', 'visible');
+        el.style.removeProperty('--d');
+      }, (delay + 0.8) * 1000);
     });
-  }, { rootMargin: '0px 0px -60px 0px', threshold: 0.08 });
-  items.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }, { rootMargin: '0px 0px -50px 0px', threshold: 0.08 });
+  items.forEach(el => { if (el.closest('.hero')) return; el.classList.add('reveal'); io.observe(el); });
+}
+
+/* ---- Barra de progresso da leitura ---- */
+function initProgress() {
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  let ticking = false;
+  const update = () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(window.scrollY / h, 1) : 0) + ')';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
+/* ---- Números que contam ao aparecer (829,5 · 24 mil+ · 568 · +900) ---- */
+function initCounters() {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = Array.from(document.querySelectorAll('.hero-proof strong, .numbers strong, .worth-count'));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target;
+      const m = el.textContent.match(/^(\D*)(\d+(?:[.,]\d+)?)(.*)$/);
+      if (!m) return;
+      const [, pre, num, post] = m;
+      const decimals = (num.split(/[.,]/)[1] || '').length;
+      const target = parseFloat(num.replace(',', '.'));
+      const sep = num.includes(',') ? ',' : '.';
+      const original = el.textContent;
+      const t0 = performance.now(), dur = 1400;
+      const step = now => {
+        const k = Math.min((now - t0) / dur, 1);
+        const v = target * (1 - Math.pow(1 - k, 3));
+        el.textContent = pre + v.toFixed(decimals).replace('.', sep) + post;
+        if (k < 1) requestAnimationFrame(step); else el.textContent = original;
+      };
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  els.forEach(el => io.observe(el));
+}
+
+/* ---- Leve inclinação das imagens do topo, só no computador ---- */
+function initTilt() {
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.hero-visual').forEach(box => {
+    const target = box.querySelector('.hero-photo, .hero-shot');
+    if (!target) return;
+    target.classList.add('tilt');
+    box.addEventListener('mousemove', e => {
+      const r = box.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      target.style.transform = 'perspective(900px) rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
+    });
+    box.addEventListener('mouseleave', () => { target.style.transform = ''; });
+  });
 }
 
 /* ---- Formulário de aplicação (mentoria individual) ----
