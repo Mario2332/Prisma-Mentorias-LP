@@ -7,7 +7,8 @@
      Enquanto estiver vazio, o botão da coletiva abre o WhatsApp com a mensagem da coletiva.
    CRONOGRAMA_CHECKOUT_URL, BANCO_CHECKOUT_URL, MAT2X_CHECKOUT_URL: links de pagamento (Asaas ou Kiwify)
      de cada produto da vitrine. Vazio = o botão abre o WhatsApp com o nome do produto.
-   WHATSAPP_NUMERO: número que recebe os interessados nos planos individuais (só dígitos, com 55 e DDD).
+   WHATSAPP_NUMERO: número dos botões de WhatsApp dos produtos (só dígitos, com 55 e DDD).
+   WHATSAPP_APLICACAO: número do botão "Falar agora no WhatsApp" do fim do formulário de aplicação.
    GRUPO_GRATUITO_URL: convite do grupo gratuito no WhatsApp. Vazio = a seção do grupo fica escondida.
    META_PIXEL_ID: ID do Pixel da Meta. Vazio = nenhum pixel é carregado.
    As aplicações do formulário da /mentoria são gravadas no Firestore (js/leads.js) e aparecem em /gestor.
@@ -18,6 +19,7 @@ const CONFIG = {
   BANCO_CHECKOUT_URL: 'https://pay.kiwify.com.br/UQK5up1',
   MAT2X_CHECKOUT_URL: '',
   WHATSAPP_NUMERO: '5562999250014',
+  WHATSAPP_APLICACAO: '5562991418984',
   GRUPO_GRATUITO_URL: '',
   META_PIXEL_ID: ''
 };
@@ -72,8 +74,8 @@ function initNav() {
 }
 
 /* ---- CTAs ---- */
-function whatsappUrl(text) {
-  return 'https://wa.me/' + CONFIG.WHATSAPP_NUMERO + '?text=' + encodeURIComponent(text);
+function whatsappUrl(text, numero) {
+  return 'https://wa.me/' + (numero || CONFIG.WHATSAPP_NUMERO) + '?text=' + encodeURIComponent(text);
 }
 
 function initCtas() {
@@ -287,7 +289,7 @@ function initApplyForm() {
     const msg = 'Olá! Acabei de fazer a aplicação para a Mentoria PRISMA 2027.\n' +
       'Nome: ' + d.nome + '\nCurso: ' + d.curso + (d.universidades ? ' (' + d.universidades + ')' : '') +
       '\nMomento: ' + d.momento + '\nPlano de interesse: ' + d.plano + '\nMelhor horário: ' + d.horario;
-    document.getElementById('applyWhats').setAttribute('href', whatsappUrl(msg));
+    document.getElementById('applyWhats').setAttribute('href', whatsappUrl(msg, CONFIG.WHATSAPP_APLICACAO));
     document.getElementById('applyName').textContent = d.nome ? ', ' + d.nome.split(' ')[0] : '';
     form.hidden = true;
     done.hidden = false;
