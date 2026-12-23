@@ -21,7 +21,7 @@ service cloud.firestore {
     }
 
     function valida(d, id) {
-      return d.keys().hasOnly(['id', 'nome', 'whatsapp', 'email', 'quem', 'curso', 'universidades', 'momento', 'fez_enem', 'media', 'horas', 'dificuldades', 'plano', 'horario', 'pagina', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'etapa', 'completa', 'criadoEm', 'atualizadoEm'])
+      return d.keys().hasOnly(['id', 'nome', 'whatsapp', 'email', 'quem', 'curso', 'universidades', 'momento', 'fez_enem', 'media', 'horas', 'dificuldades', 'plano', 'horario', 'pagina', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'mentor', 'etapa', 'completa', 'criadoEm', 'atualizadoEm'])
         && d.id == id && id.size() >= 10 && id.size() <= 40
         && d.nome is string && d.nome.size() > 0
         && d.whatsapp is string && d.whatsapp.size() >= 10
@@ -46,7 +46,8 @@ service cloud.firestore {
         && texto(d, 'utm_source', 120)
         && texto(d, 'utm_medium', 120)
         && texto(d, 'utm_campaign', 160)
-        && texto(d, 'utm_content', 160);
+        && texto(d, 'utm_content', 160)
+        && texto(d, 'mentor', 20);
     }
 
     match /aplicacoes/{id} {
@@ -56,6 +57,13 @@ service cloud.firestore {
       allow update: if valida(request.resource.data, id)
         && request.resource.data.criadoEm == resource.data.criadoEm
         && request.resource.data.etapa >= resource.data.etapa;
+    }
+
+    // Contador do rodízio entre mentores (fim do formulário): só sobe de 1 em 1.
+    match /config/rodizio {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
     }
 
     match /{document=**} {

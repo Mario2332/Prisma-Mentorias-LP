@@ -14,6 +14,7 @@ const fmt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', da
 const quando = r => (r.criadoEm && r.criadoEm.toDate) ? fmt.format(r.criadoEm.toDate()).replace(',', '') : '';
 const status = r => r.completa ? 'Completa' : 'Etapa ' + (r.etapa || 1) + ' de 3';
 const origem = r => [r.utm_source, r.utm_medium, r.utm_campaign, r.utm_content].filter(Boolean).join(' / ');
+const mentorFmt = n => { const d = String(n || '').replace(/\D/g, '').replace(/^55/, ''); return d.length >= 10 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, -4) + '-' + d.slice(-4) : ''; };
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function visiveis() {
@@ -43,7 +44,7 @@ function render() {
       '<td>' + esc(r.quem) + '</td><td>' + esc(r.curso) + '</td><td class="wrap">' + esc(r.universidades) + '</td>' +
       '<td>' + esc(r.momento) + '</td><td>' + esc(r.fez_enem) + '</td><td>' + esc(r.media) + '</td>' +
       '<td>' + esc(r.horas) + '</td><td class="wrap">' + esc(r.dificuldades) + '</td><td>' + esc(r.plano) + '</td>' +
-      '<td>' + esc(r.horario) + '</td><td>' + esc(origem(r)) + '</td></tr>';
+      '<td>' + esc(r.horario) + '</td><td>' + esc(mentorFmt(r.mentor)) + '</td><td>' + esc(origem(r)) + '</td></tr>';
   }).join('');
 }
 
@@ -64,10 +65,10 @@ async function exportar() {
     'Data e hora': quando(r), 'Status': status(r), 'Nome': r.nome || '', 'WhatsApp': r.whatsapp || '', 'E-mail': r.email || '',
     'Quem preencheu': r.quem || '', 'Curso': r.curso || '', 'Universidades': r.universidades || '', 'Momento': r.momento || '',
     'Já fez o ENEM': r.fez_enem || '', 'Última média': r.media || '', 'Horas por dia': r.horas || '', 'Dificuldades': r.dificuldades || '',
-    'Plano': r.plano || '', 'Melhor horário': r.horario || '', 'Origem (UTM)': origem(r)
+    'Plano': r.plano || '', 'Melhor horário': r.horario || '', 'Encaminhado para': mentorFmt(r.mentor), 'Origem (UTM)': origem(r)
   }));
   const ws = XLSX.utils.json_to_sheet(dados);
-  ws['!cols'] = [16, 14, 26, 18, 30, 16, 18, 28, 26, 18, 12, 16, 40, 26, 14, 30].map(w => ({ wch: w }));
+  ws['!cols'] = [16, 14, 26, 18, 30, 16, 18, 28, 26, 18, 12, 16, 40, 26, 14, 18, 30].map(w => ({ wch: w }));
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Aplicações');
   const hoje = new Date().toISOString().slice(0, 10);

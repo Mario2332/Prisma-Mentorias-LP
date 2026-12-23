@@ -9,7 +9,9 @@
      de cada produto da vitrine. Vazio = o botão abre o WhatsApp com o nome do produto,
      menos os produtos de SEM_WHATSAPP, que mostram "Compra disponível em breve" sem link.
    WHATSAPP_NUMERO: número dos botões de WhatsApp dos produtos (só dígitos, com 55 e DDD).
-   WHATSAPP_APLICACAO: número do botão "Falar agora no WhatsApp" do fim do formulário de aplicação.
+   WHATSAPP_MENTORES: números do botão "Falar agora no WhatsApp" do fim do formulário de aplicação.
+     Cada aplicação completa vai para o próximo número da lista, em rodízio (contador no Firestore).
+     Número vazio é ignorado; com um número só, todas vão para ele.
    GRUPO_GRATUITO_URL: convite do grupo gratuito no WhatsApp. Vazio = a seção do grupo fica escondida.
    META_PIXEL_ID: ID do Pixel da Meta. Vazio = nenhum pixel é carregado.
    As aplicações do formulário da /mentoria são gravadas no Firestore (js/leads.js) e aparecem em /gestor.
@@ -21,7 +23,7 @@ const CONFIG = {
   MAT2X_CHECKOUT_URL: '',
   SEM_WHATSAPP: ['mat2x'],
   WHATSAPP_NUMERO: '5562999250014',
-  WHATSAPP_APLICACAO: '5562991418984',
+  WHATSAPP_MENTORES: ['5562991418984', ''],  // segundo número: falta o Mário mandar
   GRUPO_GRATUITO_URL: '',
   META_PIXEL_ID: ''
 };
@@ -347,6 +349,7 @@ function initApplyForm() {
     ['nome', 'whatsapp', 'email', 'quem', 'curso', 'universidades', 'momento', 'fez_enem', 'media', 'horas', 'plano', 'horario']
       .forEach(k => { out[k] = (fd.get(k) || '').toString().trim(); });
     out.dificuldades = fd.getAll('dificuldades').join(', ');
+    out.mentor = mentor;
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(k => { out[k] = params.get(k) || ''; });
     return out;
   }
@@ -380,16 +383,32 @@ function initApplyForm() {
   }));
   form.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { showError(''); go(current - 1); }));
 
+  // Rodízio entre mentores: cada aplicação completa vai para o próximo número
+  let mentor = '';
+  function escolherMentor() {
+    const numeros = (CONFIG.WHATSAPP_MENTORES || []).filter(Boolean);
+    if (numeros.length <= 1) return Promise.resolve(numeros[0] || CONFIG.WHATSAPP_NUMERO);
+    const espera = new Promise(ok => setTimeout(() => ok(null), 4000));
+    const conta = import('/js/leads.js').then(m => m.proximoRodizio()).catch(() => null);
+    return Promise.race([conta, espera]).then(n =>
+      numeros[(n == null ? Math.floor(Math.random() * numeros.length) : n) % numeros.length]);
+  }
+
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!validStep(current)) return;
-    send(steps.length);
     track('CompleteRegistration', { content_name: 'Aplicação Mentoria Individual' });
     const d = data(steps.length);
     const msg = 'Olá! Acabei de fazer a aplicação para a Mentoria PRISMA 2027.\n' +
       'Nome: ' + d.nome + '\nCurso: ' + d.curso + (d.universidades ? ' (' + d.universidades + ')' : '') +
       '\nMomento: ' + d.momento + '\nPlano de interesse: ' + d.plano + '\nMelhor horário: ' + d.horario;
-    document.getElementById('applyWhats').setAttribute('href', whatsappUrl(msg, CONFIG.WHATSAPP_APLICACAO));
+    const botao = document.getElementById('applyWhats');
+    botao.setAttribute('href', whatsappUrl(msg, (CONFIG.WHATSAPP_MENTORES || []).filter(Boolean)[0] || CONFIG.WHATSAPP_NUMERO));
+    escolherMentor().then(numero => {
+      mentor = numero;
+      botao.setAttribute('href', whatsappUrl(msg, numero));
+      send(steps.length);
+    });
     document.getElementById('applyName').textContent = d.nome ? ', ' + d.nome.split(' ')[0] : '';
     form.hidden = true;
     done.hidden = false;
