@@ -657,3 +657,8 @@ strong { font-weight: 600; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .timeline::before { transform: none; }
 }
+
+/* Produto sem link de compra ainda */
+.btn.btn-soon, .btn.btn-soon:hover { background: rgba(127,138,160,.18); color: var(--muted); box-shadow: none; cursor: default; transform: none; border-color: transparent; }
+.btn.btn-soon::after { display: none; }
+.dark .btn.btn-soon, .dark-2 .btn.btn-soon, .product-wide .btn.btn-soon { color: var(--muted-d); background: rgba(255,255,255,.08); }

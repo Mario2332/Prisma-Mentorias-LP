@@ -6,7 +6,8 @@
    COLETIVA_CHECKOUT_URL: link de pagamento do Asaas da Mentoria Coletiva.
      Enquanto estiver vazio, o botão da coletiva abre o WhatsApp com a mensagem da coletiva.
    CRONOGRAMA_CHECKOUT_URL, BANCO_CHECKOUT_URL, MAT2X_CHECKOUT_URL: links de pagamento (Asaas ou Kiwify)
-     de cada produto da vitrine. Vazio = o botão abre o WhatsApp com o nome do produto.
+     de cada produto da vitrine. Vazio = o botão abre o WhatsApp com o nome do produto,
+     menos os produtos de SEM_WHATSAPP, que mostram "Compra disponível em breve" sem link.
    WHATSAPP_NUMERO: número dos botões de WhatsApp dos produtos (só dígitos, com 55 e DDD).
    WHATSAPP_APLICACAO: número do botão "Falar agora no WhatsApp" do fim do formulário de aplicação.
    GRUPO_GRATUITO_URL: convite do grupo gratuito no WhatsApp. Vazio = a seção do grupo fica escondida.
@@ -18,6 +19,7 @@ const CONFIG = {
   CRONOGRAMA_CHECKOUT_URL: '',
   BANCO_CHECKOUT_URL: 'https://pay.kiwify.com.br/UQK5up1',
   MAT2X_CHECKOUT_URL: '',
+  SEM_WHATSAPP: ['mat2x'],
   WHATSAPP_NUMERO: '5562999250014',
   WHATSAPP_APLICACAO: '5562991418984',
   GRUPO_GRATUITO_URL: '',
@@ -101,7 +103,18 @@ function initCtas() {
         banco: CONFIG.BANCO_CHECKOUT_URL,
         mat2x: CONFIG.MAT2X_CHECKOUT_URL
       }[product];
-      url = checkout || whatsappUrl('Olá! Quero comprar o ' + plan + ' da Prisma.');
+      if (checkout) {
+        url = checkout;
+      } else if (CONFIG.SEM_WHATSAPP.includes(product)) {
+        btn.textContent = 'Compra disponível em breve';
+        btn.classList.add('btn-soon');
+        btn.setAttribute('aria-disabled', 'true');
+        btn.removeAttribute('href');
+        btn.addEventListener('click', e => e.preventDefault());
+        return;
+      } else {
+        url = whatsappUrl('Olá! Quero comprar o ' + plan + ' da Prisma.');
+      }
     } else if (type === 'grupo') {
       url = CONFIG.GRUPO_GRATUITO_URL || '#';
     }
