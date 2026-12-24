@@ -23,7 +23,7 @@ const CONFIG = {
   MAT2X_CHECKOUT_URL: '',
   SEM_WHATSAPP: ['mat2x'],
   WHATSAPP_NUMERO: '5562999250014',
-  WHATSAPP_MENTORES: ['5562991418984', ''],  // segundo número: falta o Mário mandar
+  WHATSAPP_MENTORES: ['5562991418984', '5562999250014'],  // Mário, Cayan
   GRUPO_GRATUITO_URL: '',
   META_PIXEL_ID: ''
 };
